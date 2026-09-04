@@ -21,23 +21,23 @@ export function Hero() {
   const { scrollY } = useScroll()
   const heroY = useSpring(useTransform(scrollY, [0, 800], [0, -110]), { stiffness: 120, damping: 30, mass: 0.4 })
   return (
-    <section id="top" className="relative pt-28 sm:pt-32 pb-16">
+    <section id="top" className="relative pt-20 sm:pt-24 pb-16 lg:min-h-screen lg:flex lg:flex-col lg:justify-center">
       <div className="shell">
         <motion.div style={{ y: heroY }}>
         <motion.div
           variants={stagger}
           initial="hidden"
           animate="show"
-          className="grid lg:grid-cols-[380px_1fr] gap-8 lg:gap-14 items-stretch"
+          className="grid lg:grid-cols-[330px_1fr] gap-8 lg:gap-14 items-stretch"
         >
           {/* ── LEFT: profile card ───────────────────────────── */}
-          <motion.div variants={rise}>
+          <motion.div variants={rise} className="h-full">
             <ProfileCard />
           </motion.div>
 
           {/* ── RIGHT: title + stats + feature cards ─────────── */}
           <div className="flex flex-col justify-center">
-            <motion.div variants={rise} className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6">
+            <motion.div variants={rise} className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-5">
               <span className="eyebrow">Portfolio — {new Date().getFullYear()}</span>
               {profile.available && (
                 <span className="inline-flex items-center gap-2 text-sm" style={{ color: 'var(--text-muted)' }}>
@@ -51,7 +51,7 @@ export function Hero() {
             </motion.div>
 
             {/* big two-line title */}
-            <h1 aria-label="Software Tester" className="font-display font-semibold tracking-[-0.03em] leading-[0.86] text-[3.6rem] sm:text-[5.4rem] xl:text-[7rem]">
+            <h1 aria-label="Software Tester" className="font-display font-semibold tracking-[-0.03em] leading-[0.86] text-[3.2rem] sm:text-[4.4rem] xl:text-[5.2rem]">
               <span className="block overflow-hidden">
                 <motion.span className="block title-sheen" variants={{ hidden: { y: '110%' }, show: { y: 0, transition: { duration: 0.9, ease } } }}>
                   SOFTWARE
@@ -64,12 +64,12 @@ export function Hero() {
               </span>
             </h1>
 
-            <motion.p variants={rise} className="mt-7 max-w-xl text-[15px] sm:text-lg leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+            <motion.p variants={rise} className="mt-5 max-w-xl text-[15px] sm:text-[17px] leading-relaxed" style={{ color: 'var(--text-muted)' }}>
               {profile.intro}
             </motion.p>
 
             {/* CTAs */}
-            <motion.div variants={rise} className="mt-8 flex flex-wrap items-center gap-3">
+            <motion.div variants={rise} className="mt-6 flex flex-wrap items-center gap-3">
               <Magnetic strength={0.12}>
                 <a
                   href={profile.resumeUrl}
@@ -86,14 +86,14 @@ export function Hero() {
             </motion.div>
 
             {/* stats */}
-            <motion.div variants={rise} className="mt-9 flex flex-wrap gap-x-12 gap-y-6">
+            <motion.div variants={rise} className="mt-6 flex flex-wrap gap-x-12 gap-y-5">
               {profile.stats.map((s) => (
                 <Stat key={s.label} {...s} />
               ))}
             </motion.div>
 
             {/* feature cards */}
-            <motion.div variants={rise} className="mt-9 grid sm:grid-cols-2 gap-4">
+            <motion.div variants={rise} className="mt-6 grid sm:grid-cols-2 gap-4">
               {heroCards.map((c) => (
                 <FeatureCard key={c.label} {...c} />
               ))}
@@ -126,15 +126,17 @@ function ProfileCard() {
       onMouseMove={onMove}
       onMouseLeave={onLeave}
       style={{ rotateX: srx, rotateY: sry, transformPerspective: 900 }}
-      className="profile-card relative h-full p-4 sm:p-5 flex flex-col text-center overflow-hidden"
+      className="profile-card relative w-full h-full max-w-[300px] sm:max-w-[330px] lg:max-w-none mx-auto lg:mx-0 p-4 sm:p-5 flex flex-col text-center overflow-hidden"
     >
       {/* top decorative dashed arc */}
       <svg className="absolute left-5 right-5 top-2 pointer-events-none" style={{ width: 'calc(100% - 40px)' }} height="54" viewBox="0 0 300 54" fill="none" preserveAspectRatio="none">
         <path d="M6 48 C 70 6, 230 6, 294 30" stroke="var(--accent)" strokeWidth="2.5" strokeDasharray="4 7" strokeLinecap="round" opacity="0.9" />
       </svg>
 
-      {/* portrait — save your photo to /public/portrait.jpg; it loads with a natural color grade + soft vignette */}
-      <div className="duotone-wrap rounded-[18px] overflow-hidden aspect-[4/5] grid place-items-center">
+      {/* portrait — save your photo to /public/portrait.jpg; it loads with a natural color grade + soft vignette.
+          Height is capped (not a fixed aspect ratio) so the photo never dominates the card: on any screen
+          the portrait + name + role stay visible together. object-cover keeps the crop clean at any height. */}
+      <div className="duotone-wrap rounded-[18px] overflow-hidden grid place-items-center h-[clamp(206px,30vh,300px)] lg:h-auto lg:flex-1 lg:min-h-[240px]">
         {imgOk ? (
           <img
             src="/portrait.webp"
@@ -151,12 +153,12 @@ function ProfileCard() {
         )}
       </div>
 
-      <p className="mt-6 font-display font-bold text-[1.7rem] tracking-tight" style={{ color: 'var(--paper-ink)' }}>
+      <p className="mt-4 font-display font-bold text-[1.6rem] tracking-tight" style={{ color: 'var(--paper-ink)' }}>
         {profile.name}
       </p>
 
       {/* centered flame badge on a dashed curl (à la the reference) */}
-      <div className="relative mt-3 mb-1 h-12 grid place-items-center">
+      <div className="relative mt-2 mb-0 h-10 grid place-items-center">
         <svg className="absolute inset-x-0 top-0 mx-auto pointer-events-none" width="140" height="46" viewBox="0 0 140 46" fill="none">
           <path d="M70 6 C 70 30, 30 30, 14 42" stroke="var(--accent)" strokeWidth="2.5" strokeDasharray="4 7" strokeLinecap="round" opacity="0.85" />
         </svg>
@@ -170,15 +172,15 @@ function ProfileCard() {
         </motion.div>
       </div>
 
-      <p className="mt-2 mx-auto max-w-[15rem] text-[15px] leading-relaxed" style={{ color: 'var(--paper-muted)' }}>
+      <p className="mt-1.5 mx-auto max-w-[15rem] text-[14px] leading-relaxed" style={{ color: 'var(--paper-muted)' }}>
         A QA engineer hardening enterprise software — and the AI tools that keep it reliable.
       </p>
 
-      <div className="mt-3 flex items-center justify-center gap-1.5 text-[13.5px]" style={{ color: 'var(--paper-muted)' }}>
+      <div className="mt-2.5 flex items-center justify-center gap-1.5 text-[13.5px]" style={{ color: 'var(--paper-muted)' }}>
         <MapPin size={14} /> {profile.location}
       </div>
 
-      <div className="mt-5 mb-1 flex items-center justify-center gap-2.5">
+      <div className="mt-4 mb-0 flex items-center justify-center gap-2.5">
         <Social href={profile.linkedin} label="LinkedIn"><Linkedin size={17} /></Social>
         <Social href="#contact" label="Email"><Mail size={17} /></Social>
         {profile.github && <Social href={profile.github} label="GitHub"><Github size={17} /></Social>}
@@ -216,11 +218,11 @@ function Stat({ value, label, compact }) {
   const [ref, display] = useCountUp(value, { compact })
   return (
     <div ref={ref}>
-      <div className="font-display font-semibold tracking-tight tabular-nums text-4xl sm:text-5xl leading-none">
+      <div className="font-display font-semibold tracking-tight tabular-nums text-[2rem] sm:text-[2.6rem] leading-none">
         <span style={{ color: 'var(--accent)' }}>+</span>
         {display}
       </div>
-      <div className="eyebrow mt-2.5">{label}</div>
+      <div className="eyebrow mt-2">{label}</div>
     </div>
   )
 }
@@ -238,7 +240,7 @@ function FeatureCard({ label, icon, color }) {
       <a
         href="#skills"
         onMouseMove={spot}
-        className="feature-card group block p-6 h-40 sm:h-44"
+        className="feature-card group block p-5 h-28 sm:h-32"
         style={{
           '--tone': tone,
           background: `linear-gradient(155deg, color-mix(in srgb, ${tone} 30%, var(--surface)), var(--surface) 72%)`,

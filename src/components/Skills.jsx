@@ -31,33 +31,38 @@ export function Skills() {
           ))}
         </div>
 
-        {/* grouped skills — balanced full-width rows */}
+        {/* grouped skills — clean, top-aligned rows so each title and its first
+            chip row share a baseline; a soft accent glow lifts the hovered row */}
         <div className="mt-14 border-t" style={{ borderColor: 'var(--border)' }}>
           {skillGroups.map((g, i) => {
             const Icon = groupIcons[g.title] || Wrench
             return (
               <Reveal key={g.title}>
-                <div className="group grid md:grid-cols-[280px_1fr] gap-4 md:gap-10 py-7 border-b" style={{ borderColor: 'var(--border)' }}>
-                  {/* left: label */}
-                  <div className="flex items-center gap-4">
-                    <span className="font-mono text-xs w-5" style={{ color: 'var(--text-faint)' }}>0{i + 1}</span>
+                <div className="group relative grid md:grid-cols-[248px_1fr] gap-4 md:gap-12 py-8 border-b" style={{ borderColor: 'var(--border)' }}>
+                  {/* soft hover glow — pulled to the row's bleed, behind content */}
+                  <div className="pointer-events-none absolute inset-y-2 -inset-x-4 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: 'color-mix(in srgb, var(--accent) 4%, transparent)' }} />
+
+                  {/* left: index · icon · label */}
+                  <div className="relative flex items-start gap-4">
+                    <span className="font-mono text-[13px] leading-none pt-4 tabular-nums" style={{ color: 'var(--accent-text)' }}>0{i + 1}</span>
                     <span
-                      className="grid place-items-center h-11 w-11 rounded-xl shrink-0 transition-transform duration-300 group-hover:scale-105"
+                      className="grid place-items-center h-12 w-12 rounded-2xl shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5"
                       style={{
                         background: 'linear-gradient(135deg, var(--accent), var(--accent-2))',
                         color: '#fff',
-                        boxShadow: '0 8px 22px -10px color-mix(in srgb, var(--accent) 65%, transparent)',
+                        boxShadow: '0 10px 24px -12px color-mix(in srgb, var(--accent) 65%, transparent)',
                       }}
                     >
-                      <Icon size={19} />
+                      <Icon size={20} />
                     </span>
-                    <div>
+                    <div className="pt-0.5">
                       <h3 className="font-display font-semibold text-lg tracking-tight leading-tight">{g.title}</h3>
-                      <span className="text-[12px]" style={{ color: 'var(--text-faint)' }}>{g.items.length} skills</span>
+                      <span className="eyebrow !text-[10.5px] mt-1 block" style={{ color: 'var(--text-faint)' }}>{g.items.length} skills</span>
                     </div>
                   </div>
-                  {/* right: chips */}
-                  <div className="flex flex-wrap gap-2 md:content-center">
+
+                  {/* right: chips — top-aligned, wrap cleanly */}
+                  <div className="relative flex flex-wrap content-start gap-2 md:pt-1.5">
                     {g.items.map((it) => (
                       <SkillChip key={it} name={it} />
                     ))}
@@ -104,6 +109,7 @@ const LOGO_SKILLS = {
   React: 'react',
   'Tailwind CSS': 'tailwind',
   Vite: 'vite',
+  'Node.js': 'nodejs',
   Netlify: 'netlify',
   Supabase: 'supabase',
   PostgreSQL: 'postgresql',

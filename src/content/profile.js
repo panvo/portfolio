@@ -410,12 +410,16 @@ export const skillGroups = [
     items: [
       'Functional Testing',
       'Regression Testing',
-      'Database Testing',
+      'Integration Testing',
       'System Testing',
+      'Database Testing',
+      'API Testing',
+      'End-to-End Testing',
       'Exploratory Testing',
       'GUI Testing',
       'Smoke & Sanity',
       'Black / Gray Box',
+      'UAT',
     ],
   },
   {
@@ -429,6 +433,7 @@ export const skillGroups = [
       'Decision Tables',
       'State Transition Testing',
       'Pairwise Testing',
+      'Use Case Testing',
       'Traceability',
     ],
   },
@@ -438,11 +443,11 @@ export const skillGroups = [
   },
   {
     title: 'Build & AI',
-    items: ['JavaScript', 'React', 'Tailwind CSS', 'Vite', 'Netlify', 'Git & GitHub', 'Prompt Engineering', 'Generative AI'],
+    items: ['JavaScript', 'React', 'Tailwind CSS', 'Vite', 'Node.js', 'REST APIs', 'Netlify', 'Git & GitHub', 'RAG / Retrieval', 'Prompt Engineering', 'Generative AI'],
   },
   {
     title: 'Process & Tools',
-    items: ['Agile / Scrum', 'SDLC', 'Defect Management', 'Trac', 'TortoiseSVN', 'SharePoint', 'Technical Writing'],
+    items: ['Agile / Scrum', 'SDLC', 'CI/CD', 'Defect Management', 'Root Cause Analysis', 'Trac', 'TortoiseSVN', 'SharePoint', 'Technical Writing'],
   },
 ]
 
