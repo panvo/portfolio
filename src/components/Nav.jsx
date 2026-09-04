@@ -1,22 +1,20 @@
 import { useEffect, useState } from 'react'
-import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
-import { Menu, X, Sun, Moon } from 'lucide-react'
+import { motion, useScroll, useSpring } from 'framer-motion'
+import { Home, FolderKanban, Briefcase, Wrench, Mail, Sun, Moon } from 'lucide-react'
 
-// Fewer, labeled destinations — the ones that matter. Full granularity lives
-// in the desktop side-rail; this bar stays calm and unambiguous.
+// Fewer, key destinations — labeled text on desktop, compact icons on mobile.
 const links = [
-  { href: '#top', label: 'Home' },
-  { href: '#work', label: 'Work' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#top', label: 'Home', Icon: Home },
+  { href: '#work', label: 'Work', Icon: FolderKanban },
+  { href: '#experience', label: 'Experience', Icon: Briefcase },
+  { href: '#skills', label: 'Skills', Icon: Wrench },
+  { href: '#contact', label: 'Contact', Icon: Mail },
 ]
 
 const EASE = [0.16, 1, 0.3, 1]
 
 export function Nav({ theme, toggle }) {
   const [active, setActive] = useState('#top')
-  const [open, setOpen] = useState(false)
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.3 })
 
@@ -29,14 +27,6 @@ export function Nav({ theme, toggle }) {
     ids.forEach((id) => { const el = document.getElementById(id); if (el) obs.observe(el) })
     return () => obs.disconnect()
   }, [])
-
-  // close the mobile menu on escape
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e) => e.key === 'Escape' && setOpen(false)
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open])
 
   return (
     <>
@@ -67,7 +57,7 @@ export function Nav({ theme, toggle }) {
         style={{ top: 'calc(env(safe-area-inset-top, 0px) + 1.25rem)' }}
       >
         <div
-          className="flex items-center gap-1 rounded-full p-1.5"
+          className="flex items-center gap-0.5 sm:gap-0.5 rounded-full p-1.5"
           style={{
             background: 'color-mix(in srgb, var(--bg) 94%, transparent)',
             border: '1px solid var(--border-strong)',
@@ -89,7 +79,7 @@ export function Nav({ theme, toggle }) {
                 >
                   {on && (
                     <motion.span
-                      layoutId="nav-pill"
+                      layoutId="nav-pill-d"
                       className="absolute inset-0 rounded-full"
                       style={{ background: 'var(--text)' }}
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
@@ -101,17 +91,34 @@ export function Nav({ theme, toggle }) {
             })}
           </div>
 
-          {/* mobile: menu trigger */}
-          <button
-            onClick={() => setOpen((o) => !o)}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-            className="sm:hidden inline-flex items-center gap-1.5 pl-3 pr-3.5 py-2 rounded-full text-[13px] font-medium"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            {open ? <X size={16} /> : <Menu size={16} />}
-            Menu
-          </button>
+          {/* mobile: compact icons */}
+          <div className="flex sm:hidden items-center gap-0.5">
+            {links.map(({ href, label, Icon }) => {
+              const on = active === href
+              return (
+                <a
+                  key={href}
+                  href={href}
+                  aria-label={label}
+                  title={label}
+                  className="relative grid place-items-center h-9 w-9 rounded-full transition-colors"
+                  style={{ color: on ? 'var(--bg)' : 'var(--text-muted)' }}
+                >
+                  {on && (
+                    <motion.span
+                      layoutId="nav-pill-m"
+                      className="absolute inset-0 rounded-full"
+                      style={{ background: 'var(--text)' }}
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                  <span className="relative z-10">
+                    <Icon size={17} />
+                  </span>
+                </a>
+              )
+            })}
+          </div>
 
           <span className="w-px h-5 mx-0.5 sm:mx-1 shrink-0" style={{ background: 'var(--border)' }} />
 
@@ -133,42 +140,6 @@ export function Nav({ theme, toggle }) {
             </motion.span>
           </button>
         </div>
-
-        {/* mobile dropdown sheet */}
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              className="sm:hidden absolute left-1/2 -translate-x-1/2 mt-2 w-[min(78vw,240px)] rounded-2xl overflow-hidden p-1.5"
-              style={{
-                background: 'color-mix(in srgb, var(--bg) 96%, transparent)',
-                border: '1px solid var(--border-strong)',
-                backdropFilter: 'blur(12px)',
-                WebkitBackdropFilter: 'blur(12px)',
-                boxShadow: 'var(--shadow)',
-              }}
-              initial={{ opacity: 0, y: -8, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.97 }}
-              transition={{ duration: 0.22, ease: EASE }}
-            >
-              {links.map(({ href, label }) => {
-                const on = active === href
-                return (
-                  <a
-                    key={href}
-                    href={href}
-                    onClick={() => setOpen(false)}
-                    className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[14px] font-medium transition-colors"
-                    style={{ color: on ? 'var(--accent-text)' : 'var(--text)', background: on ? 'color-mix(in srgb, var(--accent) 10%, transparent)' : 'transparent' }}
-                  >
-                    {label}
-                    {on && <span className="h-1.5 w-1.5 rounded-full" style={{ background: 'var(--accent)' }} />}
-                  </a>
-                )
-              })}
-            </motion.div>
-          )}
-        </AnimatePresence>
       </motion.nav>
     </>
   )
