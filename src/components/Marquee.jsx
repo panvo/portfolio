@@ -16,11 +16,11 @@ export function Marquee() {
         {items.map((t, i) => (
           <span
             key={i}
-            className="inline-flex items-center gap-8 whitespace-nowrap px-8 font-display text-lg sm:text-xl tracking-tight"
+            className="marquee-item inline-flex items-center gap-8 whitespace-nowrap px-8 font-display text-lg sm:text-xl tracking-tight"
             style={{ color: 'var(--text-faint)' }}
           >
             {t}
-            <span className="h-1.5 w-1.5 rounded-full shrink-0" style={{ background: 'var(--accent)' }} />
+            <span className="marquee-dot h-1.5 w-1.5 rounded-full shrink-0" style={{ background: 'var(--accent)' }} />
           </span>
         ))}
       </div>

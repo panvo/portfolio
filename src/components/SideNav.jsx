@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Home, User, Wrench, FolderKanban, MonitorPlay, Briefcase, BadgeCheck, Mail } from 'lucide-react'
 
 const items = [
@@ -12,9 +13,17 @@ const items = [
   { href: '#contact', label: 'Contact', Icon: Mail },
 ]
 
-/** Vertical section rail (desktop) — small icons, scroll-spy active state, label on hover. */
+const EASE = [0.16, 1, 0.3, 1]
+
+/**
+ * Vertical section rail (desktop). Progressive disclosure: at rest it shows only
+ * a 3-icon window — previous · current · next — so it stays quiet and minimal;
+ * on hover (or keyboard focus) it expands to the full list with a smooth
+ * layout-animated slide. Scroll-spy drives the active state and the window.
+ */
 export function SideNav() {
   const [active, setActive] = useState('#top')
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -25,29 +34,56 @@ export function SideNav() {
     return () => obs.disconnect()
   }, [])
 
+  const activeIdx = Math.max(0, items.findIndex((it) => it.href === active))
+  // a 3-wide window that always contains the active item (clamped at both ends)
+  const start = Math.min(Math.max(activeIdx - 1, 0), items.length - 3)
+  const inWindow = (i) => i >= start && i <= start + 2
+  const shown = open ? items.map((it, i) => ({ it, i })) : items.map((it, i) => ({ it, i })).filter(({ i }) => inWindow(i))
+
   return (
-    <nav className="hidden lg:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-1" aria-label="Section navigation">
-      {items.map(({ href, label, Icon }) => {
-        const on = active === href
-        return (
-          <a key={href} href={href} className="group flex items-center gap-2 justify-end" aria-label={label} title={label}>
-            <span
-              className="text-[11px] font-mono px-2 py-1 rounded-md opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 whitespace-nowrap"
-              style={{ color: on ? 'var(--accent-text)' : 'var(--text)', background: 'var(--surface)', border: '1px solid var(--border)' }}
+    <motion.nav
+      className="hidden lg:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-1"
+      aria-label="Section navigation"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onFocusCapture={() => setOpen(true)}
+      onBlurCapture={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false) }}
+    >
+      <AnimatePresence initial={false} mode="popLayout">
+        {shown.map(({ it, i }) => {
+          const on = active === it.href
+          const { Icon } = it
+          return (
+            <motion.a
+              key={it.href}
+              layout
+              href={it.href}
+              aria-label={it.label}
+              title={it.label}
+              className="group flex items-center gap-2 justify-end"
+              initial={{ opacity: 0, scale: 0.4 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.4 }}
+              transition={{ duration: 0.22, ease: EASE }}
             >
-              {label}
-            </span>
-            <span
-              className={`grid place-items-center h-8 w-8 rounded-lg transition-colors duration-200 ${
-                on ? '' : 'text-[color:var(--text-faint)] group-hover:text-[color:var(--text)]'
-              }`}
-              style={on ? { background: 'color-mix(in srgb, var(--accent) 15%, transparent)', color: 'var(--accent)' } : undefined}
-            >
-              <Icon size={16} />
-            </span>
-          </a>
-        )
-      })}
-    </nav>
+              <span
+                className="text-[11px] font-mono px-2 py-1 rounded-md opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 whitespace-nowrap"
+                style={{ color: on ? 'var(--accent-text)' : 'var(--text)', background: 'var(--surface)', border: '1px solid var(--border)' }}
+              >
+                {it.label}
+              </span>
+              <span
+                className={`grid place-items-center h-8 w-8 rounded-lg transition-colors duration-200 ${
+                  on ? '' : 'text-[color:var(--text-faint)] group-hover:text-[color:var(--text)]'
+                }`}
+                style={on ? { background: 'color-mix(in srgb, var(--accent) 15%, transparent)', color: 'var(--accent)' } : undefined}
+              >
+                <Icon size={16} />
+              </span>
+            </motion.a>
+          )
+        })}
+      </AnimatePresence>
+    </motion.nav>
   )
 }
