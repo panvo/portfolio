@@ -1,23 +1,10 @@
-import {
-  LayoutDashboard, History, Brain, MessageSquareText, Wand2, FlaskConical, Network,
-  Activity, ShieldCheck, Radar, Receipt, KanbanSquare, Webhook, Library, MessagesSquare, Inbox, ArrowUpRight,
-} from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { tourModules } from '../content/profile'
 import { RevealGroup, RevealItem, Reveal } from './ui/Reveal'
 import { SpotlightCard } from './ui/SpotlightCard'
+import { moduleIcon, groupModules } from './moduleIcons'
 
-const icons = { LayoutDashboard, History, Brain, MessageSquareText, Wand2, FlaskConical, Network, Activity, ShieldCheck, Radar, Receipt, KanbanSquare, Webhook, Library, MessagesSquare, Inbox }
-
-// group modules by category, preserving declaration order + global index
-const GROUPS = (() => {
-  const order = []
-  const map = {}
-  tourModules.forEach((m, i) => {
-    if (!map[m.category]) { map[m.category] = []; order.push(m.category) }
-    map[m.category].push({ ...m, index: i })
-  })
-  return order.map((cat) => ({ cat, items: map[cat] }))
-})()
+const GROUPS = groupModules(tourModules)
 
 function openInTour(index) {
   window.dispatchEvent(new CustomEvent('tour:select', { detail: index }))
@@ -56,7 +43,7 @@ export function Modules() {
 
               <RevealGroup className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
                 {g.items.map((m) => {
-                  const Icon = icons[m.icon] || Brain
+                  const Icon = moduleIcon(m.icon)
                   return (
                     <RevealItem key={m.id} className="h-full">
                       <SpotlightCard

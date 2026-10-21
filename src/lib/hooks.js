@@ -28,7 +28,7 @@ function formatCompact(n) {
   const r = Math.round(n)
   if (r >= 1000) {
     const k = r / 1000
-    return (k >= 10 ? Math.round(k) : k.toFixed(1).replace(/\.0$/, '')) + 'k'
+    return (k >= 10 ? Math.round(k) : k.toFixed(1).replace(/\.0$/, '')) + 'K'
   }
   return String(r)
 }

@@ -1,4 +1,4 @@
-import { Sparkles, BookOpen, ArrowRight } from 'lucide-react'
+import { Sparkles, BookOpen, ArrowRight, Rocket } from 'lucide-react'
 import { flagship, caseStudy } from '../content/profile'
 import { SectionHeading } from './ui/SectionHeading'
 import { Reveal } from './ui/Reveal'
@@ -46,14 +46,39 @@ export function Flagship() {
                 </div>
               </Reveal>
               <Reveal delay={0.25}>
-                <div className="mt-8 eyebrow">{flagship.period}</div>
+                <div className="mt-8 pt-6 border-t" style={{ borderColor: 'var(--border)' }}>
+                  <div className="flex items-center gap-2 mb-3">
+                    <Rocket size={14} style={{ color: 'var(--accent)' }} />
+                    <span className="eyebrow">Recently shipped</span>
+                  </div>
+                  <ul className="flex flex-wrap gap-x-4 gap-y-2">
+                    {flagship.latest.map((l) => (
+                      <li key={l} className="inline-flex items-center gap-2 text-[13.5px]" style={{ color: 'var(--text-muted)' }}>
+                        <span className="h-1 w-1 rounded-full shrink-0" style={{ background: 'var(--accent)' }} />
+                        {l}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+              <Reveal delay={0.3}>
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <span className="eyebrow">{flagship.period}</span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11.5px]" style={{ color: '#22c55e' }}>
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping" style={{ background: '#22c55e' }} />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full" style={{ background: '#22c55e' }} />
+                    </span>
+                    In active development
+                  </span>
+                </div>
               </Reveal>
             </div>
 
             {/* right — metrics */}
             <Reveal delay={0.15}>
               <div
-                className="p-8 sm:p-12 flex flex-col justify-center gap-8 h-full"
+                className="p-8 sm:p-12 grid grid-cols-2 content-center gap-x-6 gap-y-9 h-full"
                 style={{ background: 'var(--surface-2)' }}
               >
                 {flagship.metrics.map((m, i) => (

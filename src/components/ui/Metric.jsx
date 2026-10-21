@@ -13,7 +13,7 @@ export function Metric({ value, suffix = '', label, note, compact = false, accen
       </div>
       <div className="mt-2 eyebrow">{label}</div>
       {note && (
-        <div className="mt-1.5 text-[12.5px] leading-snug max-w-[15rem]" style={{ color: 'var(--text-faint)' }}>
+        <div className="mt-1.5 text-[12.5px] leading-snug max-w-[14rem]" style={{ color: 'var(--text-faint)' }}>
           {note}
         </div>
       )}

@@ -11,6 +11,7 @@ import { Recognition } from './components/Recognition'
 import { Skills } from './components/Skills'
 import { Flagship } from './components/Flagship'
 import { CaseStudy } from './components/CaseStudy'
+import { BuildLog } from './components/BuildLog'
 import { Modules } from './components/Modules'
 import { Tour } from './components/Tour'
 import { Experience } from './components/Experience'
@@ -36,6 +37,7 @@ export default function App() {
         <Skills />
         <Flagship />
         <CaseStudy />
+        <BuildLog />
         <Modules />
         <Tour />
         <Experience />

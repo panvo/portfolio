@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Send, Check, Loader2, Maximize2, X, Download } from 'lucide-react'
+import { Send, Check, Loader2, Maximize2, X, Download, Copy, Linkedin } from 'lucide-react'
 import { profile } from '../content/profile'
 import { sendMessage, hasSupabase } from '../lib/supabase'
 import { Reveal, MaskText } from './ui/Reveal'
@@ -79,14 +79,23 @@ export function Contact() {
               </p>
             </Reveal>
 
+            <Reveal delay={0.18}>
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                <CopyEmail email={profile.email} />
+                <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn btn-ghost !py-2.5 !text-[14px]">
+                  <Linkedin size={15} /> LinkedIn
+                </a>
+              </div>
+            </Reveal>
+
             <Reveal delay={0.2}>
               <a
                 href={profile.resumeUrl}
                 download={profile.resumeName}
-                className="btn btn-ghost mt-6"
+                className="btn btn-ghost mt-2.5 !py-2.5 !text-[14px]"
                 aria-label="Download résumé (PDF)"
               >
-                <Download size={16} /> Download résumé
+                <Download size={15} /> Download résumé
               </a>
             </Reveal>
 
@@ -255,6 +264,30 @@ export function Contact() {
         )}
       </AnimatePresence>
     </section>
+  )
+}
+
+// Copy-to-clipboard for recruiters who'd rather write from their own mail client.
+function CopyEmail({ email }) {
+  const [copied, setCopied] = useState(false)
+  useEffect(() => {
+    if (!copied) return
+    const id = setTimeout(() => setCopied(false), 1800)
+    return () => clearTimeout(id)
+  }, [copied])
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(email)
+      setCopied(true)
+    } catch {
+      window.location.href = `mailto:${email}`
+    }
+  }
+  return (
+    <button type="button" onClick={copy} className="btn btn-ghost !py-2.5 !text-[14px]" aria-live="polite">
+      {copied ? <Check size={15} style={{ color: '#22c55e' }} /> : <Copy size={15} />}
+      <span className="font-mono text-[13px]">{copied ? 'Email copied' : email}</span>
+    </button>
   )
 }
 

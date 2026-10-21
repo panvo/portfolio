@@ -45,7 +45,7 @@ export function Footer() {
           <div className="hairline my-8" />
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-[12.5px]" style={{ color: 'var(--text-faint)' }}>
-            <span>© {new Date().getFullYear()} · Designed &amp; built with React, Tailwind &amp; Supabase</span>
+            <span>© {new Date().getFullYear()} · Designed &amp; built with React, Tailwind &amp; Supabase · Updated {profile.updated}</span>
             {visits !== null && (
               <span className="font-mono inline-flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full" style={{ background: '#22c55e' }} />

@@ -28,10 +28,10 @@ export function Hero() {
           variants={stagger}
           initial="hidden"
           animate="show"
-          className="grid lg:grid-cols-[330px_1fr] gap-8 lg:gap-14 items-stretch"
+          className="grid lg:grid-cols-[330px_1fr] gap-8 lg:gap-14 items-center"
         >
           {/* ── LEFT: profile card ───────────────────────────── */}
-          <motion.div variants={rise} className="h-full">
+          <motion.div variants={rise}>
             <ProfileCard />
           </motion.div>
 
@@ -126,22 +126,23 @@ function ProfileCard() {
       onMouseMove={onMove}
       onMouseLeave={onLeave}
       style={{ rotateX: srx, rotateY: sry, transformPerspective: 900 }}
-      className="profile-card relative w-full h-full max-w-[300px] sm:max-w-[330px] lg:max-w-none mx-auto lg:mx-0 p-4 sm:p-5 flex flex-col text-center overflow-hidden"
+      className="profile-card relative w-full max-w-[300px] sm:max-w-[340px] lg:max-w-none mx-auto lg:mx-0 p-4 sm:p-5 flex flex-col text-center overflow-hidden"
     >
       {/* top decorative dashed arc */}
       <svg className="absolute left-5 right-5 top-2 pointer-events-none" style={{ width: 'calc(100% - 40px)' }} height="54" viewBox="0 0 300 54" fill="none" preserveAspectRatio="none">
         <path d="M6 48 C 70 6, 230 6, 294 30" stroke="var(--accent)" strokeWidth="2.5" strokeDasharray="4 7" strokeLinecap="round" opacity="0.9" />
       </svg>
 
-      {/* portrait — save your photo to /public/portrait.jpg; it loads with a natural color grade + soft vignette.
-          Height is capped (not a fixed aspect ratio) so the photo never dominates the card: on any screen
-          the portrait + name + role stay visible together. object-cover keeps the crop clean at any height. */}
-      <div className="duotone-wrap rounded-[18px] overflow-hidden grid place-items-center h-[clamp(206px,30vh,300px)] lg:h-auto lg:flex-1 lg:min-h-[240px]">
+      {/* portrait — a fixed 4:5 head-and-shoulders frame. The source photo is ~7:10, so a 4:5 window
+          only trims a little jacket at the bottom and a sliver of wall above the hair: the crop is the
+          same on every screen and the face can never be cut, whatever the card's width or the viewport's
+          height. (Never size this frame from vh or let it flex — a short, wide box is what clips faces.) */}
+      <div className="portrait-frame relative rounded-[18px] overflow-hidden aspect-[4/5]">
         {imgOk ? (
           <img
             src="/portrait.webp"
             alt={`${profile.name} — ${profile.role}`}
-            className="duotone-img"
+            className="portrait-img"
             width="820"
             height="1172"
             fetchpriority="high"
@@ -149,7 +150,7 @@ function ProfileCard() {
             onError={() => setImgOk(false)}
           />
         ) : (
-          <span className="font-display font-bold text-7xl" style={{ color: 'rgba(0,0,0,0.55)' }}>JR</span>
+          <span className="absolute inset-0 grid place-items-center font-display font-bold text-7xl" style={{ color: 'rgba(255,255,255,0.55)' }}>JR</span>
         )}
       </div>
 
@@ -219,8 +220,8 @@ function Stat({ value, label, compact }) {
   return (
     <div ref={ref}>
       <div className="font-display font-semibold tracking-tight tabular-nums text-[2rem] sm:text-[2.6rem] leading-none">
-        <span style={{ color: 'var(--accent)' }}>+</span>
         {display}
+        <span style={{ color: 'var(--accent)' }}>+</span>
       </div>
       <div className="eyebrow mt-2">{label}</div>
     </div>
