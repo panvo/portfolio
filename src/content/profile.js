@@ -51,10 +51,10 @@ export const hub = {
   gates: 52, // contract checks in `npm run check:contracts`
   rls: 97, // live row-level-security policies after all migrations
   rlsTables: 74, // tables with RLS enabled
-  tests: 5500, // unit + e2e test cases (5,517 at last count)
+  tests: 5500, // unit + e2e test cases (5,559 at last count)
   e2e: 340, // Playwright end-to-end tests across 94 specs
-  revisions: 900, // commits since the first version
-  days: 139, // 5 Jun 2026 → 21 Oct 2026
+  revisions: 900, // commits since the first version (912 at last count)
+  days: 140, // 5 Jun 2026 → 22 Oct 2026
   firstVersion: 'Jun 2026',
 }
 
@@ -115,11 +115,11 @@ export const flagship = {
   // what's shipped lately — surfaced as a compact "latest" strip on the panel
   latest: [
     'Two-factor sign-in',
-    'Model choice: Opus · Sonnet · Haiku',
+    'Model choice: Opus 5.5 · Sonnet 5.5 · Haiku 4.5',
     'Module variants',
     'Suite authoring',
-    'Word & PDF report exports',
-    'Ctrl + K command center',
+    'Every export a report — PDF, Word, text',
+    'Admin Console, audited live',
   ],
   stack: ['React 19', 'Vite', 'Tailwind v4', 'Supabase · Postgres', 'Netlify Functions', 'Claude API', 'Transformers.js', 'Vitest', 'Playwright'],
 }
@@ -137,7 +137,7 @@ export const buildLog = {
   ],
   // revisions per week, starting the week of 1 Jun 2026 (from the build history)
   weekStart: '2026-06-01',
-  weekly: [9, 8, 1, 1, 3, 5, 130, 181, 90, 35, 89, 86, 9, 8, 50, 33, 40, 43, 28, 46, 7],
+  weekly: [9, 8, 1, 1, 3, 5, 130, 181, 90, 35, 89, 86, 9, 8, 50, 33, 40, 43, 28, 46, 17],
   milestones: [
     { date: 'Jun 5', rev: 1, title: 'The first version', detail: 'Four QA tools — Decision Table, EP/BVA, Checklist Builder and a character counter.' },
     { date: 'Jun 6', rev: 9, title: 'AI through a secure server', detail: 'No API key in the browser — every AI call goes through a server function.' },
@@ -154,7 +154,9 @@ export const buildLog = {
     { date: 'Oct 1', rev: 804, title: 'Suite authoring', detail: 'Write scenarios first and let one suite cover several requirements.' },
     { date: 'Oct 13', rev: 851, title: 'Module variants', detail: 'One requirement tested across every module it appears in.' },
     { date: 'Oct 14', rev: 863, title: 'Demo rehearsal', detail: 'Every demo path walked end to end and made to hold.' },
-    { date: 'Oct 21', rev: 900, title: 'Audit pass 31', detail: 'Every export becomes a report — PDF, Word and text — plus a Toolbox and Roadmap sweep.' },
+    { date: 'Oct 21', rev: 901, title: 'Every export is a report', detail: 'One report kit behind every PDF, Word and text download across the app.' },
+    { date: 'Oct 22', rev: 905, title: 'Every admin action, run live', detail: 'Suspend, roles, tools, credits and messages exercised for real, with an audit trail that reads in words.' },
+    { date: 'Oct 22', rev: 907, title: 'Demo ready', detail: 'The final audit: every main feature rehearsed, the full test suite green, production AI verified — then deployed.' },
   ],
 }
 
@@ -210,7 +212,7 @@ export const caseStudy = {
       ],
       stats: [
         { k: 'Solo', v: 'One builder, start to finish' },
-        { k: '139 days', v: 'Jun → Oct 2026 — and still shipping' },
+        { k: '140 days', v: 'Jun → Oct 2026 — and still shipping' },
         { k: '6–8 hrs/day', v: 'Around work · more on weekends' },
         { k: '900+ revisions', v: 'Small, verified steps — never a big bang' },
       ],
@@ -294,7 +296,7 @@ export const caseStudy = {
         { value: hub.gates, label: 'Quality gates', note: 'block every risky merge' },
         { value: 100, suffix: '%', label: 'Cortex accuracy', note: 'golden-set, top-3' },
       ],
-      note: 'Live since early development and used by our five-person QA operation — rehearsed end to end as a demo, and audited pass after pass (31 so far). Test cases generated are well beyond what manual authoring produced — enough that I stopped counting.',
+      note: 'Live since early development and used by our five-person QA operation — rehearsed end to end as a demo, and audited pass after pass (35 so far) until it was demo-ready, with production AI verified live. Test cases generated are well beyond what manual authoring produced — enough that I stopped counting.',
     },
     {
       no: '08',
@@ -344,7 +346,7 @@ export const timeline = [
     period: 'Jun 2026 — Present',
     start: '2026-06',
     summary:
-      'Designed and built a 21-module QA platform end to end — Cortex knowledge retrieval, a governed Test Studio, an app-aware AI copilot, design tools (decision tables, EP/BVA, state modeling), a Toolbox for SQL and test data, delivery tracking and team governance — to fix fragmented docs, thin coverage, and broken traceability. 900+ revisions in 139 days, backed by 5,500+ automated tests, 52 quality gates and 97 row-level-security policies.',
+      'Designed and built a 21-module QA platform end to end — Cortex knowledge retrieval, a governed Test Studio, an app-aware AI copilot, design tools (decision tables, EP/BVA, state modeling), a Toolbox for SQL and test data, delivery tracking and team governance — to fix fragmented docs, thin coverage, and broken traceability. 900+ revisions in 140 days, backed by 5,500+ automated tests, 52 quality gates and 97 row-level-security policies.',
     tags: ['React 19', 'Supabase', 'PostgreSQL RLS', 'Claude API', 'Vitest', 'Playwright', 'Netlify'],
     now: true,
   },
