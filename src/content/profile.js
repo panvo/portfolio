@@ -135,9 +135,29 @@ export const buildLog = {
     { value: hub.e2e, suffix: '+', label: 'End-to-end tests' },
     { value: hub.modules, suffix: '', label: 'Modules' },
   ],
-  // revisions per week, starting the week of 1 Jun 2026 (from the build history)
-  weekStart: '2026-06-01',
-  weekly: [9, 8, 1, 1, 3, 5, 130, 181, 90, 35, 89, 86, 9, 8, 50, 33, 40, 43, 28, 46, 17],
+  // Revisions per day (2026, MM-DD → count) from the build history. Days not
+  // listed had no revisions. The calendar runs firstDay → lastDay.
+  firstDay: '2026-06-05',
+  lastDay: '2026-10-22',
+  daily: {
+    '06-05': 7, '06-06': 2, '06-08': 4, '06-13': 2, '06-14': 2, '06-15': 1, '06-22': 1,
+    '07-01': 1, '07-04': 1, '07-05': 1, '07-10': 3, '07-12': 2, '07-13': 1, '07-14': 3,
+    '07-15': 22, '07-16': 23, '07-17': 37, '07-18': 27, '07-19': 17, '07-20': 2, '07-21': 3,
+    '07-22': 51, '07-23': 93, '07-24': 30, '07-26': 2, '07-29': 40, '07-30': 24, '07-31': 10,
+    '08-01': 12, '08-02': 4, '08-04': 3, '08-05': 8, '08-06': 5, '08-07': 17, '08-08': 1,
+    '08-09': 1, '08-12': 10, '08-13': 9, '08-14': 32, '08-15': 14, '08-16': 24, '08-17': 18,
+    '08-18': 44, '08-19': 18, '08-20': 5, '08-23': 1, '08-24': 2, '08-28': 7, '09-01': 1,
+    '09-03': 7, '09-08': 8, '09-09': 15, '09-10': 22, '09-11': 5, '09-15': 10, '09-16': 22,
+    '09-19': 1, '09-24': 9, '09-25': 28, '09-26': 3, '09-30': 17, '10-01': 12, '10-02': 8,
+    '10-03': 5, '10-04': 1, '10-07': 1, '10-08': 8, '10-09': 14, '10-10': 5, '10-13': 4,
+    '10-14': 20, '10-15': 22, '10-21': 7, '10-22': 10,
+  },
+  longestStreak: 13,
+  // revisions that touched each area (one revision can touch several)
+  areas: [
+    ['Documentation', 549], ['Automated tests', 454], ['Test Studio', 276], ['Shared services', 226],
+    ['Cortex', 192], ['Build & tooling', 136], ['App shell & design system', 121], ['Copilot', 101],
+  ],
   milestones: [
     { date: 'Jun 5', rev: 1, title: 'The first version', detail: 'Four QA tools — Decision Table, EP/BVA, a script builder and a character counter.' },
     { date: 'Jun 6', rev: 9, title: 'AI through a secure server', detail: 'No API key in the browser — every AI call goes through a server function.' },
