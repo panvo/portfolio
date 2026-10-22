@@ -291,39 +291,43 @@ textarea::placeholder {
 }
 
 /* Buttons — primary inverts against the theme (ink on paper / paper on ink) */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.85rem 1.5rem;
-  border-radius: 999px;
-  font-weight: 500;
-  font-size: 0.94rem;
-  cursor: pointer;
-  border: 1px solid transparent;
-  text-decoration: none;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s, color 0.3s,
-    border-color 0.3s, box-shadow 0.3s;
-}
-.btn:active {
-  transform: scale(0.97);
-}
-.btn-primary {
-  background: var(--text);
-  color: var(--bg);
-}
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
-}
-.btn-ghost {
-  background: transparent;
-  border-color: var(--border-strong);
-  color: var(--text);
-}
-.btn-ghost:hover {
-  background: var(--surface-2);
-  transform: translateY(-2px);
+/* In the components layer so Tailwind utilities (md:hidden, px-*, w-full…) can
+   override a button's defaults — unlayered CSS would beat every utility. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 0.94rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    text-decoration: none;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s, color 0.3s,
+      border-color 0.3s, box-shadow 0.3s;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    background: var(--text);
+    color: var(--bg);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .btn-ghost {
+    background: transparent;
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .btn-ghost:hover {
+    background: var(--surface-2);
+    transform: translateY(-2px);
+  }
 }
 
 /* Chips */

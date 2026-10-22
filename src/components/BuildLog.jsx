@@ -1,22 +1,20 @@
-import { useMemo, useState } from 'react'
-import { motion } from 'framer-motion'
-import { ChevronDown, CalendarDays, Layers } from 'lucide-react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { ChevronDown, ChevronUp, CalendarDays, Layers } from 'lucide-react'
 import { buildLog } from '../content/profile'
 import { SectionHeading } from './ui/SectionHeading'
 import { Reveal } from './ui/Reveal'
 import { Metric } from './ui/Metric'
 
 const EASE = [0.16, 1, 0.3, 1]
-const MOBILE_VISIBLE = 6
 
 /**
  * The TestOps Hub build log — real numbers and milestones from the platform's
  * revision history: a stat row, a day-by-day activity calendar beside where the
- * work went, and a milestone timeline (two columns on desktop; collapsed to the
- * first few on phones).
+ * work went, and a milestone timeline that keeps both ends of the story and
+ * folds the middle.
  */
 export function BuildLog() {
-  const [all, setAll] = useState(false)
   return (
     <section id="build-log" className="py-20 sm:py-24 scroll-mt-24 border-t" style={{ borderColor: 'var(--border)' }}>
       <div className="shell">
@@ -37,48 +35,148 @@ export function BuildLog() {
           </div>
         </Reveal>
 
-        <ol className="mt-12 grid md:grid-cols-2 gap-x-12">
-          {buildLog.milestones.map((m, i) => {
-            const hiddenOnPhone = !all && i >= MOBILE_VISIBLE
-            const last = i === buildLog.milestones.length - 1
-            return (
-              <li key={m.rev} className={`${hiddenOnPhone ? 'hidden md:block' : ''}`}>
-                <Reveal delay={(i % 8) * 0.03}>
-                  <div className="group relative grid grid-cols-[64px_1fr] gap-4 py-4 border-b" style={{ borderColor: 'var(--border)' }}>
-                    <div className="pt-0.5">
-                      <div className="font-mono text-[12.5px] tabular-nums" style={{ color: 'var(--text-muted)' }}>{m.date}</div>
-                      <div className="mt-1 font-mono text-[10.5px] tabular-nums" style={{ color: 'var(--text-faint)' }}>r{m.rev}</div>
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className="h-2 w-2 rounded-full shrink-0 transition-transform duration-300 group-hover:scale-125"
-                          style={{ background: last ? '#22c55e' : 'var(--accent)' }}
-                        />
-                        <h3 className="font-display font-semibold text-[15.5px] tracking-tight leading-snug">{m.title}</h3>
-                        {last && (
-                          <span className="font-mono text-[10px] rounded-full px-1.5 py-0.5" style={{ color: '#22c55e', border: '1px solid color-mix(in srgb, #22c55e 45%, transparent)' }}>Latest</span>
-                        )}
-                      </div>
-                      <p className="mt-1 pl-4 text-[13.5px] leading-relaxed" style={{ color: 'var(--text-muted)' }}>{m.detail}</p>
-                    </div>
-                  </div>
-                </Reveal>
-              </li>
-            )
-          })}
-        </ol>
-
-        {!all && buildLog.milestones.length > MOBILE_VISIBLE && (
-          <button
-            onClick={() => setAll(true)}
-            className="md:hidden mt-5 btn btn-ghost w-full justify-center"
-          >
-            Show all {buildLog.milestones.length} milestones <ChevronDown size={16} />
-          </button>
-        )}
+        <Milestones />
       </div>
     </section>
+  )
+}
+
+/* ── Milestones ───────────────────────────────────────────────────────
+   Collapsed, the timeline keeps both ends of the story — where it started and
+   where it is now — and folds the middle into one control that names what it
+   holds. Same behaviour on every screen size; expanding animates the middle in
+   place, and "Show fewer" folds it back without moving the reader. */
+const EDGE = 4 // milestones kept at each end while collapsed (even, so two-column rows stay paired)
+
+function Milestones() {
+  const list = buildLog.milestones
+  const [open, setOpen] = useState(false)
+  const tailRef = useRef(null)
+  const foldRef = useRef(null)
+  const anchor = useRef(null)
+  const collapsible = list.length > EDGE * 2 + 1
+  const head = collapsible ? list.slice(0, EDGE) : list
+  const middle = collapsible ? list.slice(EDGE, list.length - EDGE) : []
+  const tail = collapsible ? list.slice(list.length - EDGE) : []
+  const latest = list[list.length - 1]
+
+  // Folding removes content above the reader. Note where the latest milestones sit
+  // on screen, then — before paint — scroll by however far they moved, so they
+  // stay put and the fold control appears just above them.
+  const collapse = () => {
+    anchor.current = tailRef.current?.getBoundingClientRect().top ?? null
+    setOpen(false)
+  }
+  useLayoutEffect(() => {
+    if (open || anchor.current == null || !tailRef.current) return
+    let top = window.scrollY + tailRef.current.getBoundingClientRect().top - anchor.current
+    anchor.current = null
+    // on a phone the tail can be taller than the screen; then bring the fold itself into view
+    const fold = foldRef.current?.getBoundingClientRect()
+    if (fold) {
+      const foldAt = fold.top - (top - window.scrollY)
+      if (foldAt < 80 || foldAt > window.innerHeight - 60) top = window.scrollY + fold.top - window.innerHeight * 0.3
+    }
+    window.scrollTo({ top, behavior: 'instant' })
+  }, [open])
+
+  const grid = 'grid md:grid-cols-2 gap-x-12'
+  return (
+    <div className="mt-14">
+      <div className="flex items-end justify-between gap-4 mb-2">
+        <h3 className="eyebrow">Milestones</h3>
+        <span className="font-mono text-[11px]" style={{ color: 'var(--text-faint)' }}>{list.length} releases · r{list[0].rev} → r{latest.rev}</span>
+      </div>
+
+      <ol className={grid}>
+        {head.map((m, i) => <Milestone key={m.rev} m={m} i={i} latest={m === latest} />)}
+      </ol>
+
+      {collapsible && (
+        <>
+          <AnimatePresence initial={false}>
+            {open && (
+              <motion.ol
+                key="middle"
+                className={`${grid} overflow-hidden`}
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0, transition: { duration: 0 } }}
+                transition={{ duration: 0.55, ease: EASE }}
+              >
+                {middle.map((m, i) => <Milestone key={m.rev} m={m} i={i} latest={false} plain />)}
+              </motion.ol>
+            )}
+          </AnimatePresence>
+
+          {!open && (
+            <div ref={foldRef} className="relative py-5">
+              <span aria-hidden="true" className="absolute inset-x-0 top-1/2 border-t border-dashed" style={{ borderColor: 'var(--border-strong)' }} />
+              <button
+                onClick={() => setOpen(true)}
+                aria-expanded={false}
+                className="group relative mx-auto flex items-center gap-2.5 rounded-full pl-2 pr-4 py-1.5 text-[13.5px] font-medium transition-all duration-300 hover:-translate-y-0.5"
+                style={{ background: 'var(--bg)', border: '1px solid var(--border-strong)', color: 'var(--text)', boxShadow: 'var(--shadow)' }}
+              >
+                <span className="grid place-items-center h-7 min-w-7 px-1.5 rounded-full font-mono text-[12px] tabular-nums" style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent-2))', color: '#fff' }}>
+                  +{middle.length}
+                </span>
+                <span>more milestones</span>
+                <span className="hidden sm:inline font-mono text-[11.5px]" style={{ color: 'var(--text-faint)' }}>{middle[0].date} – {middle[middle.length - 1].date}</span>
+                <ChevronDown size={15} className="transition-transform duration-300 group-hover:translate-y-0.5" style={{ color: 'var(--accent)' }} />
+              </button>
+            </div>
+          )}
+
+          <ol ref={tailRef} className={grid}>
+            {tail.map((m, i) => <Milestone key={m.rev} m={m} i={i} latest={m === latest} />)}
+          </ol>
+
+          {open && (
+            <div className="mt-6 flex justify-center">
+              <button
+                onClick={collapse}
+                aria-expanded={true}
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-200"
+                style={{ border: '1px solid var(--border)', color: 'var(--text-muted)' }}
+              >
+                Show fewer <ChevronUp size={15} />
+              </button>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  )
+}
+
+function Milestone({ m, i, latest, plain }) {
+  const body = (
+    <div className="group relative h-full grid grid-cols-[64px_1fr] gap-4 py-4 border-b" style={{ borderColor: 'var(--border)' }}>
+      <div className="pt-0.5">
+        <div className="font-mono text-[12.5px] tabular-nums" style={{ color: 'var(--text-muted)' }}>{m.date}</div>
+        <div className="mt-1 font-mono text-[10.5px] tabular-nums" style={{ color: 'var(--text-faint)' }}>r{m.rev}</div>
+      </div>
+      <div className="min-w-0">
+        <div className="flex items-center gap-2">
+          <span
+            className="h-2 w-2 rounded-full shrink-0 transition-transform duration-300 group-hover:scale-125"
+            style={{ background: latest ? '#22c55e' : 'var(--accent)' }}
+          />
+          <h4 className="font-display font-semibold text-[15.5px] tracking-tight leading-snug">{m.title}</h4>
+          {latest && (
+            <span className="font-mono text-[10px] rounded-full px-1.5 py-0.5" style={{ color: '#22c55e', border: '1px solid color-mix(in srgb, #22c55e 45%, transparent)' }}>Latest</span>
+          )}
+        </div>
+        <p className="mt-1 pl-4 text-[13.5px] leading-relaxed" style={{ color: 'var(--text-muted)' }}>{m.detail}</p>
+      </div>
+    </div>
+  )
+  // rows in the two-column grid share a height, so every divider lines up
+  return (
+    <li className="h-full">
+      {plain ? body : <Reveal className="h-full" delay={(i % 4) * 0.04}>{body}</Reveal>}
+    </li>
   )
 }
 
