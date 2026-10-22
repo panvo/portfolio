@@ -1,11 +1,14 @@
 /* Jhon Rey Bañaga — portfolio service worker
    Strategy:
-   - navigations  -> network-first (fresh HTML), fall back to cached shell offline
-   - static assets -> stale-while-revalidate (instant, updates in background)
+   - navigations  -> network-first (fresh HTML), fall back to cached shell offline;
+                     only an HTML response is ever stored as the shell
+   - hashed bundles (/assets/*) -> stale-while-revalidate (their names change per build)
+   - everything else (screenshots, résumé, portrait) -> network-first, cache as offline
+     fallback — these keep the same URL when replaced, so the network must win
    - google fonts  -> cache-first (works fully offline once seen)
    - supabase / other cross-origin APIs -> never cached (always network)
    Bump SW_VERSION to invalidate old caches on the next visit. */
-const SW_VERSION = 'v1.0.0'
+const SW_VERSION = 'v1.1.0'
 const SHELL_CACHE = `shell-${SW_VERSION}`
 const ASSET_CACHE = `assets-${SW_VERSION}`
 const FONT_CACHE = `fonts-${SW_VERSION}`
@@ -78,8 +81,12 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          const copy = res.clone()
-          caches.open(SHELL_CACHE).then((c) => c.put('/index.html', copy))
+          // opening /resume.pdf in a tab is a navigation too — never store that as the shell
+          const isHtml = (res.headers.get('content-type') || '').includes('text/html')
+          if (res.ok && isHtml) {
+            const copy = res.clone()
+            caches.open(SHELL_CACHE).then((c) => c.put('/index.html', copy))
+          }
           return res
         })
         .catch(async () => (await caches.match(request)) || (await caches.match('/index.html')))
@@ -87,7 +94,22 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  // Static assets: stale-while-revalidate.
+  // Un-hashed files: network-first so a replaced screenshot or résumé shows at once.
+  if (!url.pathname.startsWith('/assets/')) {
+    event.respondWith(
+      caches.open(ASSET_CACHE).then((cache) =>
+        fetch(request)
+          .then((res) => {
+            if (res.ok) cache.put(request, res.clone())
+            return res
+          })
+          .catch(async () => (await cache.match(request)) || Response.error())
+      )
+    )
+    return
+  }
+
+  // Hashed bundles: stale-while-revalidate.
   event.respondWith(
     caches.open(ASSET_CACHE).then(async (cache) => {
       const hit = await cache.match(request)

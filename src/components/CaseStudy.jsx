@@ -316,7 +316,8 @@ function ShotLightbox({ light, onClose }) {
   }, [light, onClose])
 
   const PAD = 48
-  const fit = nat.w && box.w ? Math.min((box.w - PAD) / nat.w, (box.h - PAD) / nat.h) : 0
+  // fit to the stage, but never past natural size — upscaling blurs UI text
+  const fit = nat.w && box.w ? Math.min(1, (box.w - PAD) / nat.w, (box.h - PAD) / nat.h) : 0
   const dispW = fit ? Math.round(nat.w * fit * zoom) : null
   const dispH = fit ? Math.round(nat.h * fit * zoom) : null
 

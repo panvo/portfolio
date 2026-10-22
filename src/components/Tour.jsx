@@ -54,6 +54,10 @@ export function Tour() {
   }, [])
 
   const selectModule = (i) => { setActive(i); setShotIdx(0) }
+  // only the first shot waits for the scroll (lazy); once the visitor picks a module or view the
+  // shot loads immediately — a lazy image that starts at zero size can be skipped by the browser
+  const [touched, setTouched] = useState(false)
+  useEffect(() => { if (active !== 0 || shotIdx !== 0) setTouched(true) }, [active, shotIdx])
   const openLight = () => setLight({ modIndex: active, index: shotIdx })
   const goto = (i) => { setLight((l) => (l ? { ...l, index: i } : l)); setShotIdx(i) }
   const nav = (dir) => setLight((l) => {
@@ -189,7 +193,7 @@ export function Tour() {
                   </div>
                 ))}
 
-                <ShotFrame mod={mod} shot={shot} onOpen={openLight} onMissing={() => setMissingTick((n) => n + 1)} />
+                <ShotFrame mod={mod} shot={shot} eager={touched} onOpen={openLight} onMissing={() => setMissingTick((n) => n + 1)} />
               </motion.div>
             </AnimatePresence>
 
@@ -209,7 +213,7 @@ export function Tour() {
 // Remembered across renders so switching back to a module doesn't flash a broken frame.
 const missingShots = new Set()
 
-function ShotFrame({ mod, shot, onOpen, onMissing: notify }) {
+function ShotFrame({ mod, shot, eager, onOpen, onMissing: notify }) {
   const src = `/shots/${shot.file}.webp`
   const [missing, setMissing] = useState(() => missingShots.has(shot.file))
   useEffect(() => setMissing(missingShots.has(shot.file)), [shot.file])
@@ -229,30 +233,35 @@ function ShotFrame({ mod, shot, onOpen, onMissing: notify }) {
       </div>
       <div className="relative" style={{ background: 'var(--bg)' }}>
         <AnimatePresence mode="wait">
-          <ShotImage key={shot.file} mod={mod} shot={shot} src={src} onOpen={onOpen} missing={missing} onMissing={onMissing} />
+          <ShotImage key={shot.file} mod={mod} shot={shot} src={src} eager={eager} onOpen={onOpen} missing={missing} onMissing={onMissing} />
         </AnimatePresence>
       </div>
     </motion.div>
   )
 }
 
-function ShotImage({ mod, shot, src, onOpen, missing, onMissing }) {
-  const ok = !missing
-  const setOk = () => onMissing()
+function ShotImage({ mod, shot, src, eager, onOpen, missing, onMissing }) {
+  const [loaded, setLoaded] = useState(false)
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.26, ease: EASE }} className="grid place-items-center p-3 sm:p-4" style={{ minHeight: 340 }}>
-      {ok ? (
-        <img
-          src={src}
-          alt={`${mod.name} — ${shot.label}`}
-          loading="lazy"
-          decoding="async"
-          onError={() => setOk(false)}
-          onClick={onOpen}
-          className="block rounded-lg cursor-zoom-in"
-          style={{ maxWidth: '100%', maxHeight: '74vh', width: 'auto', height: 'auto', objectFit: 'contain', border: '1px solid var(--border)' }}
-          title="Click to enlarge"
-        />
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.26, ease: EASE }} className="relative grid place-items-center p-3 sm:p-4 min-h-[200px] sm:min-h-[340px]">
+      {!missing ? (
+        <>
+          {/* quiet shimmer until the shot arrives, so the frame never reads as empty */}
+          {!loaded && <span aria-hidden="true" className="shot-skeleton absolute inset-3 sm:inset-4 rounded-lg" />}
+          <img
+            src={src}
+            alt={`${mod.name} — ${shot.label}`}
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
+            ref={(el) => { if (el?.complete && el.naturalWidth) setLoaded(true) }}
+            onLoad={() => setLoaded(true)}
+            onError={onMissing}
+            onClick={onOpen}
+            className="relative block rounded-lg cursor-zoom-in transition-opacity duration-300"
+            style={{ maxWidth: '100%', maxHeight: '74vh', width: 'auto', height: 'auto', objectFit: 'contain', border: '1px solid var(--border)', opacity: loaded ? 1 : 0 }}
+            title="Click to enlarge"
+          />
+        </>
       ) : (
         <ShotPending mod={mod} shot={shot} />
       )}
@@ -336,7 +345,10 @@ function Lightbox({ state, onClose, onNav, onNavModule, onGoto }) {
   }, [state])
 
   const PAD = 48
-  const fit = nat.w && box.w ? Math.min((box.w - PAD) / nat.w, (box.h - PAD) / nat.h) : 0
+  // fit to the stage, but never past natural size — upscaling blurs UI text
+  // a size measured for another shot is ignored, so a new shot is never drawn with stale dimensions
+  const sized = nat.w && nat.file === shot?.file
+  const fit = sized && box.w ? Math.min(1, (box.w - PAD) / nat.w, (box.h - PAD) / nat.h) : 0
   const dispW = fit ? Math.round(nat.w * fit * zoom) : null
   const dispH = fit ? Math.round(nat.h * fit * zoom) : null
 
@@ -434,7 +446,7 @@ function Lightbox({ state, onClose, onNav, onNavModule, onGoto }) {
                     src={`/shots/${shot.file}.webp`}
                     alt={`${mod.name} — ${shot.label}`}
                     draggable={false}
-                    onLoad={(e) => setNat({ w: e.target.naturalWidth, h: e.target.naturalHeight })}
+                    onLoad={(e) => setNat({ w: e.target.naturalWidth, h: e.target.naturalHeight, file: shot.file })}
                     onError={() => { missingShots.add(shot.file); setNat({ w: 0, h: 0 }); setMissingTick((n) => n + 1) }}
                     onClick={(e) => e.stopPropagation()}
                     initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}

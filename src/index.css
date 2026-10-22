@@ -480,6 +480,20 @@ textarea::placeholder {
   background: transparent;
 }
 
+/* loading shimmer for tour screenshots */
+.shot-skeleton {
+  background: linear-gradient(100deg, var(--surface-2) 30%, color-mix(in srgb, var(--text) 7%, transparent) 50%, var(--surface-2) 70%);
+  background-size: 220% 100%;
+  animation: shot-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes shot-shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot-skeleton { animation: none; }
+}
+
 /* Browser-chrome frame for the product tour */
 .browser {
   border: 1px solid var(--border);

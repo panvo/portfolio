@@ -139,7 +139,7 @@ export const buildLog = {
   weekStart: '2026-06-01',
   weekly: [9, 8, 1, 1, 3, 5, 130, 181, 90, 35, 89, 86, 9, 8, 50, 33, 40, 43, 28, 46, 17],
   milestones: [
-    { date: 'Jun 5', rev: 1, title: 'The first version', detail: 'Four QA tools — Decision Table, EP/BVA, Checklist Builder and a character counter.' },
+    { date: 'Jun 5', rev: 1, title: 'The first version', detail: 'Four QA tools — Decision Table, EP/BVA, a script builder and a character counter.' },
     { date: 'Jun 6', rev: 9, title: 'AI through a secure server', detail: 'No API key in the browser — every AI call goes through a server function.' },
     { date: 'Jun 13', rev: 14, title: 'Cortex, the knowledge engine', detail: 'Ingest QA documents and ask questions answered with citations.' },
     { date: 'Jul 14', rev: 29, title: 'Architecture & reliability', detail: 'One AI gateway, a capability registry, exact costing and the first contract gates.' },
@@ -528,6 +528,7 @@ export const tourModules = [
       { file: 'cortex-answer', label: 'Answer' },
       { file: 'cortex-insights', label: 'Insights' },
       { file: 'cortex-knowledge-base', label: 'Knowledge base' },
+      { file: 'cortex-evaluation', label: 'Evaluation' },
     ],
   },
   {
@@ -537,7 +538,6 @@ export const tourModules = [
     shots: [
       { file: 'copilot-ask', label: 'Ask' },
       { file: 'copilot-answer', label: 'Answer' },
-      { file: 'copilot-answer-2', label: 'Answer II' },
       { file: 'copilot-assistant-profile', label: 'Assistant profile' },
     ],
   },
@@ -578,9 +578,9 @@ export const tourModules = [
       { file: 'decision-table-setup', group: 'Decision Table', label: 'Setup' },
       { file: 'decision-table-simulate', group: 'Decision Table', label: 'Simulate' },
       { file: 'decision-table', group: 'Decision Table', label: 'Result' },
-      { file: 'EP-BVA-setup', group: 'EP / BVA', label: 'Setup' },
-      { file: 'EP-BVA-visualize', group: 'EP / BVA', label: 'Visualize' },
-      { file: 'EP-BVA-table', group: 'EP / BVA', label: 'Table' },
+      { file: 'ep-bva-setup', group: 'EP / BVA', label: 'Setup' },
+      { file: 'ep-bva-visualize', group: 'EP / BVA', label: 'Visualize' },
+      { file: 'ep-bva-table', group: 'EP / BVA', label: 'Table' },
       { file: 'state-transition-model', group: 'State Transition', label: 'Model' },
       { file: 'state-transition-diagram', group: 'State Transition', label: 'Diagram' },
       { file: 'state-transition-table', group: 'State Transition', label: 'Table' },
@@ -607,10 +607,10 @@ export const tourModules = [
     shots: [{ file: 'data-lab', label: 'Data Lab' }],
   },
   {
-    id: 'checklist', name: 'Checklist Builder', category: 'Toolbox', icon: 'ListChecks', route: '/utility/checklist-builder',
-    tagline: 'Build review and status checklist INSERT scripts for MSSQL and Oracle — with a checklist report.',
-    highlights: ['One of the four original tools, rebuilt', 'Generates INSERT scripts for both databases', 'A readable checklist report alongside the SQL'],
-    shots: [{ file: 'checklist-builder', label: 'Builder' }],
+    id: 'script-builder', name: 'Script Builder', category: 'Toolbox', icon: 'ListChecks', route: '/utility/checklist-builder',
+    tagline: 'Guided SQL script authoring — fill in sections, headers and questions, get a ready-to-run INSERT script for MSSQL or Oracle.',
+    highlights: ['One of the four original tools, rebuilt', 'One form, a script for either database', 'Hierarchy preview before any SQL is written'],
+    shots: [{ file: 'script-builder', label: 'Builder' }],
   },
 
   // ── Governance ──
@@ -639,7 +639,7 @@ export const tourModules = [
     id: 'trace', name: 'Trace Log', category: 'Governance', icon: 'Receipt', route: '/utility/trace-log',
     tagline: 'Every AI call audited — model, tokens, latency and cost in USD and PHP. Responsible AI, measured.',
     highlights: ['Model, tokens, latency and status per call', 'Exact cost in USD and PHP', 'Opus, Sonnet or Haiku — chosen per feature'],
-    shots: [{ file: 'tracelog', label: 'Audit ledger' }],
+    shots: [{ file: 'trace-log', label: 'Analytics' }],
   },
 
   // ── Delivery ──
@@ -654,9 +654,7 @@ export const tourModules = [
     tagline: 'A versioned home for QA docs and references — linked to requirements, connections and Cortex.',
     highlights: ['Versioned documents and references', 'Linked to requirements and Cortex', 'Shows everything built from a document'],
     shots: [
-      { file: 'resource-library', label: 'Overview' },
-      { file: 'resource-library-document', label: 'Documents' },
-      { file: 'resource-library-connections', label: 'Connections' },
+      { file: 'resource-library', label: 'Library' },
     ],
   },
 
@@ -676,9 +674,10 @@ export const tourModules = [
   {
     id: 'messaging', name: 'Messaging', category: 'Team', icon: 'Inbox', route: '/inbox',
     tagline: 'Team messaging and admin broadcasts — threaded conversations that keep everyone in sync.',
-    highlights: ['Persistent, threaded conversations', 'Admin broadcasts land in every inbox', 'Reply in place, from anywhere'],
+    highlights: ['Persistent, threaded conversations', 'Chat heads keep a conversation open on any page', 'Admin broadcasts that ask for an acknowledgement'],
     shots: [
       { file: 'messaging', label: 'Inbox' },
+      { file: 'chat-bubbles', label: 'Chat heads' },
       { file: 'admin-messaging', label: 'Admin broadcast' },
     ],
   },

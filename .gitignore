@@ -27,3 +27,6 @@ yarn-error.log*
 
 # netlify
 .netlify
+
+# original screenshot PNGs (converted to public/shots/*.webp)
+shots-source/
