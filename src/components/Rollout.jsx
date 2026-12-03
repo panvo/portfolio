@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { motion } from 'framer-motion'
 import {
   CalendarCheck, FlaskConical, Brain, Users, Server, Cpu, Database, CloudOff, Lock,
@@ -31,7 +32,8 @@ export function Rollout() {
           </Reveal>
           <h2 className="font-display text-[2.4rem] sm:text-5xl md:text-6xl font-semibold tracking-[-0.03em] leading-[1.02]">
             {rollout.title.map((w, i) => (
-              <span key={w} className="inline-block overflow-hidden align-bottom mr-[0.28em] pb-[0.06em]">
+              <Fragment key={w}>
+              <span className="inline-block overflow-hidden align-bottom pb-[0.06em]">
                 <motion.span
                   className="inline-block"
                   style={i === 1 ? { color: 'var(--accent-text)' } : i === 2 ? { color: 'var(--text-muted)' } : undefined}
@@ -43,6 +45,9 @@ export function Rollout() {
                   {w}
                 </motion.span>
               </span>
+              {/* a real space, so readers, search and copy-paste see three words */}
+              {i < rollout.title.length - 1 && ' '}
+              </Fragment>
             ))}
           </h2>
           <Reveal delay={0.3}>

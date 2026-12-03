@@ -8,7 +8,7 @@
    - google fonts  -> cache-first (works fully offline once seen)
    - supabase / other cross-origin APIs -> never cached (always network)
    Bump SW_VERSION to invalidate old caches on the next visit. */
-const SW_VERSION = 'v1.1.0'
+const SW_VERSION = 'v1.2.0'
 const SHELL_CACHE = `shell-${SW_VERSION}`
 const ASSET_CACHE = `assets-${SW_VERSION}`
 const FONT_CACHE = `fonts-${SW_VERSION}`

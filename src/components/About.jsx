@@ -9,7 +9,7 @@ export function About() {
         <Reveal>
           <div className="flex items-center gap-3 mb-5">
             <span className="h-px w-8" style={{ background: 'var(--accent)' }} />
-            <span className="eyebrow">{about.kicker}</span>
+            <h2 className="eyebrow">{about.kicker}</h2>
           </div>
         </Reveal>
 
