@@ -577,3 +577,50 @@ textarea::placeholder {
 .idx-row:hover .idx-name {
   transform: translateX(14px);
 }
+
+/* ── Rollout: a dot that travels a link in the office diagram ── */
+.flow-dot {
+  position: absolute;
+  left: -2px;
+  top: -6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: flow-down 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes flow-down {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(40px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-dot { animation: none; opacity: 0; }
+}
+
+/* ── Hero: the news pill ── */
+.news-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 9999px;
+  padding: 0.3rem 0.85rem 0.3rem 0.3rem;
+  font-size: 13px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+  border: 1px solid var(--border-strong);
+  transition: border-color 0.25s, transform 0.25s;
+}
+.news-pill:hover { border-color: color-mix(in srgb, var(--accent) 65%, transparent); transform: translateY(-1px); }
+.news-pill__tag {
+  border-radius: 9999px;
+  padding: 0.2rem 0.55rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+}

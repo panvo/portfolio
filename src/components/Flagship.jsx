@@ -69,8 +69,11 @@ export function Flagship() {
                       <span className="absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping" style={{ background: '#22c55e' }} />
                       <span className="relative inline-flex h-1.5 w-1.5 rounded-full" style={{ background: '#22c55e' }} />
                     </span>
-                    In active development
+                    {flagship.status}
                   </span>
+                  <a href="#rollout" className="font-mono text-[11.5px] underline underline-offset-4 decoration-dotted" style={{ color: 'var(--accent-text)' }}>
+                    What changed →
+                  </a>
                 </div>
               </Reveal>
             </div>

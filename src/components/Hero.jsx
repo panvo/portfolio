@@ -38,7 +38,12 @@ export function Hero() {
           {/* ── RIGHT: title + stats + feature cards ─────────── */}
           <div className="flex flex-col justify-center">
             <motion.div variants={rise} className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-5">
-              <span className="eyebrow">Portfolio — {new Date().getFullYear()}</span>
+              <a href="#rollout" className="news-pill group">
+                <span className="news-pill__tag">Approved</span>
+                <span className="sm:hidden">Going company-wide</span>
+                <span className="hidden sm:inline">TestOps Hub is going company-wide</span>
+                <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style={{ color: 'var(--accent)' }} />
+              </a>
               {profile.available && (
                 <span className="inline-flex items-center gap-2 text-sm" style={{ color: 'var(--text-muted)' }}>
                   <span className="relative flex h-2 w-2">

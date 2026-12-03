@@ -11,6 +11,14 @@ const links = [
   { href: '#contact', label: 'Contact', Icon: Mail },
 ]
 
+const SECTION_TO_LINK = {
+  top: '#top', about: '#top',
+  work: '#work', rollout: '#work', 'case-study': '#work', 'build-log': '#work', tour: '#work',
+  experience: '#experience', certifications: '#experience',
+  skills: '#skills',
+  contact: '#contact',
+}
+
 const EASE = [0.16, 1, 0.3, 1]
 
 export function Nav({ theme, toggle }) {
@@ -19,12 +27,13 @@ export function Nav({ theme, toggle }) {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.3 })
 
   useEffect(() => {
-    const ids = links.map((l) => l.href.slice(1))
+    // every section maps to the nav link it belongs under, so the pill is right
+    // wherever the reader lands (a reload mid-page, a deep link, a fast scroll)
     const obs = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive('#' + e.target.id) }),
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(SECTION_TO_LINK[e.target.id] || '#top') }),
       { rootMargin: '-45% 0px -50% 0px' }
     )
-    ids.forEach((id) => { const el = document.getElementById(id); if (el) obs.observe(el) })
+    Object.keys(SECTION_TO_LINK).forEach((id) => { const el = document.getElementById(id); if (el) obs.observe(el) })
     return () => obs.disconnect()
   }, [])
 

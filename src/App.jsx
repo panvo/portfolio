@@ -12,7 +12,7 @@ import { Skills } from './components/Skills'
 import { Flagship } from './components/Flagship'
 import { CaseStudy } from './components/CaseStudy'
 import { BuildLog } from './components/BuildLog'
-import { Modules } from './components/Modules'
+import { Rollout } from './components/Rollout'
 import { Tour } from './components/Tour'
 import { Experience } from './components/Experience'
 import { Certifications } from './components/Certifications'
@@ -34,14 +34,14 @@ export default function App() {
         <Marquee />
         <About />
         <Recognition />
-        <Skills />
         <Flagship />
+        <Rollout />
         <CaseStudy />
         <BuildLog />
-        <Modules />
         <Tour />
         <Experience />
         <Certifications />
+        <Skills />
         <Contact />
       </main>
       <Footer />
