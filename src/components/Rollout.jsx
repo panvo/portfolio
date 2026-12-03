@@ -61,7 +61,7 @@ export function Rollout() {
                   <CalendarCheck size={14} style={{ color: 'var(--accent)' }} /> {demo.date}
                 </span>
                 <span className="chip !py-1 !px-3 !text-[12.5px] inline-flex items-center gap-1.5">
-                  <Radio size={14} style={{ color: GREEN }} /> Live, on real AI
+                  <Radio size={14} style={{ color: GREEN }} /> Live walkthrough
                 </span>
               </div>
 
@@ -97,7 +97,6 @@ export function Rollout() {
               {/* the verdict — stamped in */}
               <div className="mt-auto pt-7 flex flex-col sm:flex-row sm:items-center gap-5">
                 <motion.div
-                  aria-label={`Verdict: ${demo.verdict}`}
                   className="shrink-0 self-start inline-flex items-center gap-2 rounded-lg px-4 py-2 font-display font-bold uppercase tracking-[0.14em] text-[17px]"
                   style={{ color: GREEN, border: `2.5px solid ${GREEN}`, boxShadow: `inset 0 0 0 3px color-mix(in srgb, ${GREEN} 18%, transparent)`, rotate: -5 }}
                   initial={{ scale: 1.9, opacity: 0 }}

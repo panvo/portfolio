@@ -20,7 +20,7 @@ export const profile = {
 
   // One-liner under the headline.
   intro:
-    'Software Tester with 9+ years hardening enterprise web applications through manual, functional, regression and database testing. Creator of TestOps Hub — a 21-module, AI-native QA platform backed by 7,800+ automated tests, now approved for a company-wide rollout.',
+    'Software Tester with 9+ years hardening enterprise web applications through manual, functional, regression and database testing. Creator of TestOps Hub — a 21-module, AI-native QA platform backed by 7,800+ automated tests, now approved for an in-house rollout with local AI.',
 
   // Shown in the footer so visitors can tell the content is current.
   updated: 'December 2026',
@@ -49,12 +49,18 @@ export const profile = {
 export const hub = {
   modules: 21,
   gates: 52, // contract checks in `npm run check:contracts`
-  rls: 139, // row-level-security policies standing after all 78 migrations
-  rlsTables: 80, // tables those policies guard (82 at last count)
-  tests: 7800, // 7,309 unit cases (vitest list) + ~550 Playwright end-to-end cases
-  unit: 7300, // vitest cases across 515 files
-  e2e: 550, // Playwright end-to-end cases across 185 specs
-  migrations: 78, // Supabase migrations, each applied and proven live
+  // policies standing after replaying all 78 migrations (creates − drops,
+  // including the five created in a loop by 0022). The same count gives 97
+  // policies on 74 tables for the 22 Oct snapshot — the figure published then.
+  rls: 162,
+  rlsTables: 90, // tables those policies guard
+  tests: 7800, // 7,309 unit + 590 end-to-end = 7,899
+  unit: 7300, // `vitest list`: 7,309 cases across 515 files
+  e2e: 590, // `playwright test --list`, main suite: 590 cases in 159 files
+  a11ySpecs: 28, // end-to-end specs that run an axe accessibility scan
+  liveTests: 43, // e2e-live: real AI, real database, two devices — 21 files
+  probes: 22, // scripts/probe-*: live checks of isolation and access rules
+  migrations: 78, // Supabase migrations, all applied to the live database
   revisions: 1190, // commits since the first version (1,196 at last count)
   days: 182, // 5 Jun 2026 → 3 Dec 2026
   sinceDemo: 107, // revisions since the 19 Nov 2026 demo
@@ -69,9 +75,9 @@ export const rollout = {
   demo: {
     date: 'Thu, 19 Nov 2026',
     focus: ['Test Studio', 'Cortex'],
-    audience: ['Company head', 'Project Manager', 'Dev Lead', 'QA Lead', 'Developers'],
+    audience: ['Management', 'Project Manager', 'Dev Lead', 'QA Lead', 'Developers'],
     story:
-      'I walked leadership and the delivery team through the two features that save the most time: Test Studio turning a vague client requirement into reviewed, traceable scenarios, and Cortex answering questions from years of QA documents with citations. Both ran live, on real AI, with files rehearsed in three pre-demo audit rounds.',
+      'I walked leadership and the delivery team through the two features that save the most time: Test Studio turning a vague client requirement into reviewed, traceable scenarios, and Cortex answering questions from years of QA documents with citations. Both ran live, after three pre-demo audit rounds rehearsed every step.',
     verdict: 'Approved',
     decision:
       'The company is buying a dedicated server. TestOps Hub will run on-premises with a local AI model, so client data, Cortex documents and everything Test Studio extracts never leave the office.',
@@ -101,7 +107,7 @@ export const rollout = {
   path: [
     { label: 'Live demo', note: '19 Nov', state: 'done' },
     { label: 'Approved', note: 'Server purchase', state: 'done' },
-    { label: 'Production pass', note: 'Every tool to 10/10', state: 'now' },
+    { label: 'Production pass', note: 'Module by module, to 10/10', state: 'now' },
     { label: 'On-prem install', note: 'Local AI + PostgreSQL', state: 'next' },
     { label: 'Team rollout', note: 'Every role, one system', state: 'next' },
   ],
@@ -118,7 +124,7 @@ export const about = {
   kicker: 'Who I am',
   paragraphs: [
     'My work lives at the intersection of requirements analysis, test-case design, and SQL-based backend validation across Microsoft SQL Server and Oracle. I partner closely with developers and stakeholders to reproduce issues, validate business rules, and protect software reliability and data integrity.',
-    'Now I’m putting that experience into TestOps Hub — an AI-native platform I designed and built end to end to reimagine test design, requirements analysis, knowledge management, and AI-assisted testing. In November 2026 leadership approved it for a company-wide, on-prem rollout.',
+    'Now I’m putting that experience into TestOps Hub — an AI-native platform I designed and built end to end to reimagine test design, requirements analysis, knowledge management, and AI-assisted testing. In November 2026 leadership approved it for an in-house rollout on the company’s own server.',
     'What drives me is the system around the testing: turning fragmented docs and repetitive manual work into repeatable, traceable, well-documented workflows — so quality is built in, not bolted on.',
   ],
   // At-a-glance facts (all true, from experience + education)
@@ -156,10 +162,10 @@ export const flagship = {
   summary:
     'A single platform that consolidates test analysis, test design, documentation, knowledge management, and AI-assisted testing — built to kill the recurring pain of enterprise QA: fragmented docs, repetitive manual work, incomplete coverage, and broken traceability.',
   metrics: [
-    { value: hub.tests, suffix: '+', compact: true, label: 'Automated tests', note: `${hub.unit.toLocaleString('en-US')}+ unit · ${hub.e2e}+ end-to-end` },
+    { value: hub.tests, suffix: '+', compact: true, label: 'Automated tests', note: `${hub.unit.toLocaleString('en-US')}+ unit · ${hub.e2e} end-to-end` },
     { value: hub.gates, suffix: '', label: 'Quality gates', note: 'contract checks that block a risky merge' },
     { value: hub.rls, suffix: '', label: 'RLS policies', note: `per-user isolation across ${hub.rlsTables} tables` },
-    { value: 100, suffix: '%', label: 'Cortex accuracy', note: 'top-3 recall on a golden question set' },
+    { value: 100, suffix: '%', label: 'Cortex retrieval', note: 'right passage on 38 of 38 audit searches' },
   ],
   // what's shipped lately — surfaced as a compact "latest" strip on the panel
   latest: [
@@ -168,7 +174,7 @@ export const flagship = {
     'AI privacy gate on every request',
     'Test Studio team sync',
     'Cortex Coverage & team library',
-    'Every tool taken to a 10/10 pass',
+    '10/10 production passes, module by module',
   ],
   status: 'Approved · on-prem rollout',
   stack: ['React 19', 'Vite', 'Tailwind v4', 'Supabase · Postgres', 'Node.js', 'Claude API', 'Local AI', 'Transformers.js', 'Vitest', 'Playwright'],
@@ -182,7 +188,7 @@ export const buildLog = {
   stats: [
     { value: hub.revisions, suffix: '+', label: 'Revisions' },
     { value: hub.days, suffix: '', label: 'Days, and counting' },
-    { value: hub.migrations, suffix: '', label: 'Migrations, proven live' },
+    { value: hub.migrations, suffix: '', label: 'Migrations, all live' },
     { value: hub.sinceDemo, suffix: '', label: 'Revisions since the demo' },
   ],
   // Revisions per day (2026, MM-DD → count) from the build history. Days not
@@ -206,10 +212,15 @@ export const buildLog = {
     '12-02': 13, '12-03': 18,
   },
   longestStreak: 13,
-  // revisions that touched each area (one revision can touch several)
+  // revisions that touched each area (one revision can touch several), from
+  // `git log --name-only` at r1196. Generated files (source manifest, code
+  // index) are ignored. Areas by path: tests = __tests__/, *.test.*, *.spec.*,
+  // e2e*/ · docs = docs/, *.md · build = scripts/, package.json, configs ·
+  // Test Studio / Cortex / Copilot = src/ paths naming them · shell =
+  // src/shell, design, styles, motion · database = supabase/
   areas: [
-    ['Documentation', 820], ['Automated tests', 610], ['Test Studio', 348], ['Build & tooling', 304],
-    ['Shared services', 300], ['Cortex', 250], ['Copilot', 164], ['App shell & design system', 134],
+    ['Automated tests', 644], ['Documentation', 555], ['Build & tooling', 388], ['Test Studio', 358],
+    ['Cortex', 321], ['Copilot', 186], ['App shell & design system', 147], ['Database & security', 69],
   ],
   milestones: [
     { date: 'Jun 5', rev: 1, title: 'The first version', detail: 'Four QA tools — Decision Table, EP/BVA, a script builder and a character counter.' },
@@ -238,8 +249,22 @@ export const buildLog = {
     { date: 'Nov 19', rev: 1090, title: 'The demo — approved', detail: 'Test Studio and Cortex shown live to leadership. Approved, with a dedicated server for an on-prem install.' },
     { date: 'Nov 25', rev: 1120, title: 'Team sync & Cortex Coverage', detail: 'Test Studio projects shared across devices without lost edits, and every requirement a spec states matched to its tests.' },
     { date: 'Nov 27', rev: 1144, title: 'One design language', detail: 'A premium pass across the app — one type and colour system, every screen accessible in three themes.' },
-    { date: 'Dec 3', rev: 1194, title: 'Production pass, tool by tool', detail: 'Every module audited to 10/10 — Toolbox, Delivery, Exchange, Trace Log, Settings and the design tools.' },
+    { date: 'Dec 3', rev: 1194, title: 'Production pass, module by module', detail: 'Audits to 10/10, one module at a time — Toolbox, Delivery, Exchange, Trace Log, Settings and the design tools so far.' },
   ],
+}
+
+// ── How TestOps Hub is tested — a pyramid, live checks on top ──
+export const testing = {
+  title: 'How it’s tested',
+  sub: 'I test my own platform the way I test enterprise software: every layer, on every change, with the riskiest checks run against the real thing.',
+  // top of the pyramid first
+  layers: [
+    { value: hub.probes, label: 'Live probes', tool: 'Node scripts', note: 'Try to cross access and isolation rules on the live database' },
+    { value: hub.liveTests, label: 'Live end-to-end', tool: 'Playwright', note: 'Real AI, the real database, two people on two devices' },
+    { value: hub.e2e, label: 'End-to-end', tool: 'Playwright', note: `Every user journey — ${hub.a11ySpecs} specs also run an axe accessibility scan` },
+    { value: hub.unit, suffix: '+', label: 'Unit', tool: 'Vitest', note: 'Rules, costing, retrieval and storage, in 515 files' },
+  ],
+  gate: `${hub.gates} quality gates — contracts, coverage floors, lint and a production build — block every merge.`,
 }
 
 // ── The full case study (the flagship story) ──────────────────
@@ -250,7 +275,7 @@ export const caseStudy = {
     'The full story behind the flagship — the manual grind that started it, the bet I made, the hard problems I solved, and what it changed.',
   // one-line teaser surfaced on the flagship panel
   teaser:
-    'Solo-built across six months of mornings, nights and weekends — 1,190+ revisions, one live demo, and an approval to run it company-wide. Here’s the whole story.',
+    'Solo-built across six months of mornings, nights and weekends — 1,190+ revisions, one live demo, and an approval to run it in-house. Here’s the whole story.',
   readingTime: '~6 min read',
   tldr:
     'The short version: a solo, AI-native QA platform that turned years of scattered manual testing into one fast, traceable, measured system — 21 modules and 7,800+ automated tests, tested like enterprise software, and approved by leadership for an on-prem rollout with local AI.',
@@ -316,7 +341,7 @@ export const caseStudy = {
       decisions: [
         { t: 'Supabase + PostgreSQL', d: 'Integrates cleanly with the stack and Netlify, with a clear path to a local PostgreSQL deployment on-prem later.' },
         { t: 'Retrieval-augmented Cortex', d: 'A query returns answers grounded in my own QA artifacts — with real logic tuned for retrieving the right document.' },
-        { t: 'Row-level security', d: 'Per-user isolation enforced in the database itself, not just the UI — 139 policies across 80+ tables.' },
+        { t: 'Row-level security', d: 'Per-user isolation enforced in the database itself, not just the UI — 162 policies across 90 tables.' },
         { t: 'One AI gateway, any provider', d: 'Every AI call goes through one server that masks sensitive values first — so moving from Claude to a local model is a setting, not a rewrite.' },
       ],
     },
@@ -340,7 +365,7 @@ export const caseStudy = {
           shot: 'cortex-answer',
           problem: 'Years of QA knowledge trapped in unsearchable documents.',
           how: 'Ingest documents once; Cortex retrieves the right passages on demand with tuned retrieval logic, presents grounded answers, and shows its work. It carries a knowledge base, an insights tool that flags specs that disagree, and its own evaluation harness.',
-          wow: 'A built-in evaluation harness that scores retrieval against a golden question set — deterministically, with no AI calls — so accuracy stays measured and repeatable, not assumed.',
+          wow: 'A built-in evaluation harness, plus a question bank I audit it against — so accuracy is measured and repeatable, not assumed.',
         },
         {
           name: 'Copilot Chat',
@@ -357,9 +382,9 @@ export const caseStudy = {
       eyebrow: 'The hard parts',
       title: 'Where the engineering got hard',
       items: [
-        { t: 'Tuning Cortex retrieval', d: 'I treated it like any critical feature — audit, find where it returned the wrong passage, fix, and re-check against a golden question set (generated, then reviewed and adjusted by hand). The evaluation runs deterministically — no AI calls, exact matching — so the score is repeatable, and adversarial and integrity suites keep it honest. On that set it lands the right document in the top three every time.' },
+        { t: 'Tuning Cortex retrieval', d: 'I treated it like any critical feature — audit, find where it returned the wrong passage, fix, and re-check. Before the demo I audited it on the real demo files with a 98-question bank: Find returned the right passage for 38 of 38 searches, and 57 of 60 questions reached the AI with everything a correct answer needs on the first read — the other three after live research, all answered correctly.' },
         { t: '52 automated quality gates', d: 'Every change runs a verify pipeline: 52 contract checks — AI, storage, auth, security, migration-safety, design-system, docs-sync and more — plus lint, 7,800+ unit and end-to-end tests with coverage floors, and a production build. A failing gate blocks the merge. I test the platform the way I test enterprise software.' },
-        { t: '139 row-level security policies', d: 'Isolation is enforced inside PostgreSQL across 80+ tables — each user sees only what they own or what was shared with them — so a missed check in the UI can never leak another user’s data. Each of the 78 migrations is applied and then proven live with a probe, and two-factor sign-in guards the front door.' },
+        { t: '162 row-level security policies', d: 'Isolation is enforced inside PostgreSQL across 90 tables — each user sees only what they own or what was shared with them — so a missed check in the UI can never leak another user’s data. Every migration is applied to the live database, 22 live probes try to cross those boundaries, and two-factor sign-in guards the front door.' },
         { t: 'Keeping client data in the building', d: 'Before any data reached an AI model, I built a privacy gate that masks every request on the device. Then a provider layer, a measured local model, and a guard that refuses to cut a document off silently — the groundwork that made an on-prem install with local AI a realistic ask.' },
         { t: 'Trustworthy AI costing', d: 'Every tool computed AI cost differently, so the numbers were inaccurate. I built one costing engine that auto-fetches the correct per-model rate and its peso equivalent, shows the cost before each call — on Opus, Sonnet or Haiku — and the Trace Log audits every call. Spend is exact, not estimated.' },
       ],
@@ -378,7 +403,7 @@ export const caseStudy = {
         { value: hub.modules, label: 'Modules', note: 'one platform' },
         { value: hub.tests, suffix: '+', compact: true, label: 'Automated tests', note: 'unit + end-to-end' },
         { value: hub.gates, label: 'Quality gates', note: 'block every risky merge' },
-        { value: 100, suffix: '%', label: 'Cortex accuracy', note: 'golden-set, top-3' },
+        { value: 100, suffix: '%', label: 'Cortex retrieval', note: '38 of 38 audit searches' },
       ],
       note: 'Used by our five-person QA operation, rehearsed in three pre-demo audit rounds, then shown live to leadership on 19 November 2026 — and approved. Test cases generated are well beyond what manual authoring produced — enough that I stopped counting.',
     },
@@ -387,8 +412,8 @@ export const caseStudy = {
       eyebrow: 'Approved',
       title: 'From personal tool to company system',
       body: [
-        'On 19 November 2026 I demoed Test Studio and Cortex to our company head, project manager, dev lead, QA lead and the developers on the project. It was approved. The company is buying a dedicated server, and TestOps Hub will run in-house with a local AI model — so client data, Cortex documents and Test Studio extractions never leave the office.',
-        'Since the demo I have been taking every tool through a production pass, one module at a time, until it holds at 10/10. The biggest lesson still stands: integrating many features gracefully — killing redundancy and weakness — is harder than any single feature.',
+        'On 19 November 2026 I demoed Test Studio and Cortex to management, our project manager, dev lead, QA lead and the developers on the project. It was approved. The company is buying a dedicated server, and TestOps Hub will run in-house with a local AI model — so client data, Cortex documents and Test Studio extractions never leave the office.',
+        'Since the demo I have been taking the platform through a production pass, one module at a time, until it holds at 10/10. The biggest lesson still stands: integrating many features gracefully — killing redundancy and weakness — is harder than any single feature.',
       ],
       quote:
         'More than anything, it shows I can turn my own manual grind into tools that make the team faster — and that I test what I build until it holds.',
@@ -430,9 +455,9 @@ export const timeline = [
     period: 'Jun 2026 — Present',
     start: '2026-06',
     summary:
-      'Designed and built a 21-module QA platform end to end — Cortex knowledge retrieval, a governed Test Studio, an app-aware AI copilot, design tools (decision tables, EP/BVA, state modeling), a Toolbox for SQL and test data, delivery tracking and team governance — to fix fragmented docs, thin coverage, and broken traceability. 1,190+ revisions in six months, backed by 7,800+ automated tests, 52 quality gates and 139 row-level-security policies.',
+      'Designed and built a 21-module QA platform end to end — Cortex knowledge retrieval, a governed Test Studio, an app-aware AI copilot, design tools (decision tables, EP/BVA, state modeling), a Toolbox for SQL and test data, delivery tracking and team governance — to fix fragmented docs, thin coverage, and broken traceability. 1,190+ revisions in six months, backed by 7,800+ automated tests, 52 quality gates and 162 row-level-security policies.',
     highlights: [
-      'Demoed live to leadership on 19 Nov 2026 and approved for a company-wide, on-prem rollout with local AI.',
+      'Demoed live to leadership on 19 Nov 2026 and approved for an in-house, on-prem rollout with local AI.',
       'Built the privacy gate, provider layer and self-hosted runbooks that keep client data inside the office.',
     ],
     tags: ['React 19', 'Supabase', 'PostgreSQL RLS', 'Claude API', 'Local AI', 'Vitest', 'Playwright'],
@@ -616,7 +641,6 @@ export const tourModules = [
       { file: 'cortex-answer', label: 'Answer' },
       { file: 'cortex-insights', label: 'Insights' },
       { file: 'cortex-knowledge-base', label: 'Knowledge base' },
-      { file: 'cortex-evaluation', label: 'Evaluation' },
     ],
   },
   {
@@ -711,7 +735,7 @@ export const tourModules = [
   {
     id: 'admin', name: 'Admin Console', category: 'Governance', icon: 'ShieldCheck', route: '/admin-console',
     tagline: 'Role-based governance across the team — overview, users & access, AI pricing, audit trails and reports.',
-    highlights: ['Roles from Tester to Management, with per-user tool access', 'Two-administrator approval for risky actions', 'Audit trails, a weekly digest and exact AI cost ledgers'],
+    highlights: ['Seven roles, from QA Member to Administrator, with per-user tool access', 'Two-administrator approval for risky actions', 'Audit trails, a weekly digest and exact AI cost ledgers'],
     shots: [
       { file: 'admin-console-overview', label: 'Overview' },
       { file: 'admin-console-ai-pricing', label: 'AI pricing' },

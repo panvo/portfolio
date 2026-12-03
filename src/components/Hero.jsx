@@ -40,8 +40,8 @@ export function Hero() {
             <motion.div variants={rise} className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-5">
               <a href="#rollout" className="news-pill group">
                 <span className="news-pill__tag">Approved</span>
-                <span className="sm:hidden">Going company-wide</span>
-                <span className="hidden sm:inline">TestOps Hub is going company-wide</span>
+                <span className="sm:hidden">Going in-house</span>
+                <span className="hidden sm:inline">TestOps Hub is going in-house</span>
                 <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style={{ color: 'var(--accent)' }} />
               </a>
               {profile.available && (

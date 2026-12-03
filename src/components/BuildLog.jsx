@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronDown, ChevronUp, CalendarDays, Layers } from 'lucide-react'
-import { buildLog } from '../content/profile'
+import { ChevronDown, ChevronUp, CalendarDays, Layers, ShieldCheck, FlaskConical } from 'lucide-react'
+import { buildLog, testing } from '../content/profile'
 import { SectionHeading } from './ui/SectionHeading'
 import { Reveal } from './ui/Reveal'
 import { Metric } from './ui/Metric'
@@ -34,6 +34,8 @@ export function BuildLog() {
             <WorkAreas />
           </div>
         </Reveal>
+
+        <TestPyramid />
 
         <Milestones />
       </div>
@@ -351,5 +353,66 @@ function WorkAreas() {
         ))}
       </ul>
     </figure>
+  )
+}
+
+/* ── How it's tested — a test pyramid, narrowest (and most real) on top ── */
+function TestPyramid() {
+  const n = testing.layers.length
+  return (
+    <Reveal delay={0.05}>
+      <div className="mt-5 card overflow-hidden grid lg:grid-cols-[1.45fr_1fr]" style={{ background: 'var(--surface)' }}>
+        <figure className="p-5 sm:p-7 min-w-0 border-b lg:border-b-0 lg:border-r" style={{ borderColor: 'var(--border)' }}>
+          <figcaption className="mb-5 inline-flex items-center gap-2 font-display font-semibold text-[15px] tracking-tight">
+            <FlaskConical size={16} style={{ color: 'var(--accent)' }} />
+            {testing.title}
+          </figcaption>
+          <ol className="flex flex-col items-center gap-1.5">
+            {testing.layers.map((l, i) => {
+              const width = 46 + (i / (n - 1)) * 54 // 46% at the top → 100% at the base
+              return (
+                <motion.li
+                  key={l.label}
+                  className="relative flex items-center justify-between gap-3 rounded-lg px-3.5 sm:px-4 py-2.5"
+                  style={{
+                    width: `${width}%`,
+                    minWidth: 'min(100%, 165px)',
+                    background: `color-mix(in srgb, var(--accent) ${34 - i * 7}%, var(--surface-2))`,
+                    border: '1px solid color-mix(in srgb, var(--accent) 35%, transparent)',
+                  }}
+                  initial={{ opacity: 0, scaleX: 0.6 }}
+                  whileInView={{ opacity: 1, scaleX: 1 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.6, delay: 0.1 + (n - 1 - i) * 0.09, ease: EASE }}
+                >
+                  <span className="min-w-0">
+                    <span className="block font-display font-semibold text-[14px] tracking-tight leading-tight">{l.label}</span>
+                    <span className="block font-mono text-[10.5px] mt-0.5" style={{ color: 'var(--text-faint)' }}>{l.tool}</span>
+                  </span>
+                  <span className="font-display font-semibold text-lg sm:text-xl tabular-nums tracking-tight">
+                    {l.value.toLocaleString('en-US')}{l.suffix || ''}
+                  </span>
+                </motion.li>
+              )
+            })}
+          </ol>
+        </figure>
+        <div className="p-5 sm:p-7 min-w-0 flex flex-col">
+          <p className="text-[13.5px] leading-relaxed" style={{ color: 'var(--text-muted)' }}>{testing.sub}</p>
+          <ul className="mt-4 space-y-2.5">
+            {testing.layers.map((l) => (
+              <li key={l.label} className="grid grid-cols-[minmax(0,1fr)] text-[13px] leading-snug">
+                <span className="font-medium" style={{ color: 'var(--text)' }}>{l.label}</span>
+                <span style={{ color: 'var(--text-muted)' }}>{l.note}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-auto pt-5 flex items-start gap-2 text-[13px] leading-snug" style={{ color: 'var(--text)' }}>
+            <ShieldCheck size={16} className="shrink-0 mt-px" style={{ color: '#22c55e' }} />
+            {testing.gate}
+          </p>
+        </div>
+      </div>
+    </Reveal>
   )
 }

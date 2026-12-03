@@ -407,7 +407,8 @@ function HardParts({ items }) {
   return (
     <div className="mt-8 grid sm:grid-cols-2 gap-3">
       {items.map((it, i) => (
-        <Reveal key={it.t} delay={i * 0.06}>
+        // an odd last card takes the full row rather than sitting alone
+        <Reveal key={it.t} delay={i * 0.06} className={items.length % 2 && i === items.length - 1 ? 'sm:col-span-2' : ''}>
           <SpotlightCard className="card h-full p-5" style={{ background: 'var(--surface)' }}>
             <h4 className="font-display font-semibold text-[15px] tracking-tight leading-snug" style={{ color: 'var(--accent-text)' }}>{it.t}</h4>
             <p className="mt-2 text-[13.5px] leading-relaxed" style={{ color: 'var(--text-muted)' }}>{it.d}</p>
