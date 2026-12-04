@@ -133,7 +133,7 @@ export const about = {
     { label: 'Experience', value: '9+ years in QA' },
     { label: 'Role', value: 'Software Tester' },
     { label: 'Company', value: 'Austin Alba Consulting, Inc.' },
-    { label: 'Focus', value: 'Functional, database & AI-assisted testing' },
+    { label: 'Focus', value: 'Functional & database testing · QA tooling' },
     { label: 'Databases', value: 'Microsoft SQL Server · Oracle' },
     { label: 'Methodology', value: 'Agile / Scrum' },
     { label: 'Building', value: 'TestOps Hub — approved for rollout' },

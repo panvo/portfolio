@@ -1,8 +1,8 @@
 # Jhon Rey Bañaga — Portfolio
 
-A premium, animated personal portfolio built with **React + Vite + Tailwind v4 + Framer Motion**, backed by **Supabase** (contact form + visitor counter) and deployed on **Netlify**.
+A personal portfolio built with **React + Vite + Tailwind v4 + Framer Motion**, backed by **Supabase** (contact form + visitor counter) and deployed on **Netlify**.
 
-Showcases 9+ years of QA / software testing work and the flagship **TestOps Hub** — an AI-native QA productivity platform — as an interactive case study.
+Showcases 9+ years of QA / software testing work and the flagship **TestOps Hub** — a 21-module QA platform approved in November 2026 for an in-house rollout — with a case study, product tour and sample QA work.
 
 ## Tech
 
@@ -18,7 +18,7 @@ Showcases 9+ years of QA / software testing work and the flagship **TestOps Hub*
 src/
   content/profile.js     ← ALL editable copy (edit this to update the site)
   index.css              ← design tokens + reusable classes
-  components/            ← Hero, About, Flagship, Modules, Experience, Skills, Contact, Footer…
+  components/            ← Hero, About, Flagship, Rollout, CaseStudy, BuildLog, Tour, Experience, Samples, Skills, Contact…
   lib/                   ← supabase client + animation hooks
 supabase/schema.sql      ← run once in Supabase to create the backend
 ```

@@ -30,3 +30,6 @@ yarn-error.log*
 
 # original screenshot PNGs (converted to public/shots/*.webp)
 shots-source/
+
+# local editor / agent config (machine-specific paths)
+.claude/
