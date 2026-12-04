@@ -624,3 +624,11 @@ textarea::placeholder {
   color: #fff;
   background: linear-gradient(135deg, #16a34a, #22c55e);
 }
+
+/* ── Compositor-only idle loops (CSS, not per-frame JS) ── */
+.glow-drift-a { animation: glow-drift-a 20s ease-in-out infinite; will-change: transform; }
+.glow-drift-b { animation: glow-drift-b 26s ease-in-out infinite; will-change: transform; }
+@keyframes glow-drift-a { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(5%, 4%); } }
+@keyframes glow-drift-b { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(6%, -4%); } }
+.flame-bob { animation: flame-bob 3s ease-in-out infinite; }
+@keyframes flame-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }

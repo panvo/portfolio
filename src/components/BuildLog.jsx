@@ -275,25 +275,37 @@ function ActivityCalendar() {
           aria-describedby="activity-day"
           onKeyDown={move}
           onMouseLeave={() => setSel(lastIdx)}
-          className="grid grid-flow-col rounded-md"
-          style={{ gridTemplateColumns: `repeat(${cal.weeks.length}, minmax(0, 1fr))`, gridTemplateRows: 'repeat(7, auto)', gap: 3 }}
+          className="grid rounded-md"
+          style={{ gridTemplateColumns: `repeat(${cal.weeks.length}, minmax(0, 1fr))`, gap: 3 }}
         >
-          {cal.days.map((d, i) => (
-            <span
-              key={d.key}
-              role="gridcell"
-              aria-selected={i === sel}
-              aria-label={d.inRange ? `${fmt(d.date, { month: 'short', day: 'numeric' })}: ${d.count} revisions` : undefined}
-              onMouseEnter={() => d.inRange && setSel(i)}
-              onClick={() => d.inRange && setSel(i)}
-              className="block aspect-square rounded-[3px] transition-[box-shadow,transform] duration-150"
-              style={d.inRange ? {
-                background: FILLS[level(d.count)],
-                boxShadow: i === sel ? '0 0 0 1.5px var(--text)' : 'none',
-                transform: i === sel ? 'scale(1.12)' : 'none',
-                cursor: 'pointer',
-              } : { background: 'transparent' }}
-            />
+          {/* one row per weekday (Mon → Sun), one cell per week, so the grid has
+              the row → gridcell structure assistive technology expects; the rows
+              are display:contents, so the layout is the same week-columns grid */}
+          {[0, 1, 2, 3, 4, 5, 6].map((r) => (
+            <div key={r} role="row" className="contents">
+              {cal.weeks.map((w, wi) => {
+                const i = wi * 7 + r
+                const d = w[r]
+                if (!d) return <span key={`pad-${wi}-${r}`} role="gridcell" aria-hidden="true" className="block aspect-square" />
+                return (
+                  <span
+                    key={d.key}
+                    role="gridcell"
+                    aria-selected={i === sel}
+                    aria-label={d.inRange ? `${fmt(d.date, { month: 'short', day: 'numeric' })}: ${d.count} revisions` : undefined}
+                    onMouseEnter={() => d.inRange && setSel(i)}
+                    onClick={() => d.inRange && setSel(i)}
+                    className="block aspect-square rounded-[3px] transition-[box-shadow,transform] duration-150"
+                    style={d.inRange ? {
+                      background: FILLS[level(d.count)],
+                      boxShadow: i === sel ? '0 0 0 1.5px var(--text)' : 'none',
+                      transform: i === sel ? 'scale(1.12)' : 'none',
+                      cursor: 'pointer',
+                    } : { background: 'transparent' }}
+                  />
+                )
+              })}
+            </div>
           ))}
         </div>
       </div>

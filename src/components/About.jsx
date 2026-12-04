@@ -15,8 +15,8 @@ export function About() {
 
         <Reveal delay={0.05}>
           <p className="font-display text-2xl sm:text-3xl md:text-[2.4rem] font-medium tracking-tight leading-[1.25] max-w-4xl">
-            Quality is a discipline, not an afterthought — I build reliability into complex
-            enterprise software, and the tooling that keeps it there.
+            I test law-enforcement and forensic software where data accuracy matters,
+            and I build tools that make that testing faster and easier to trace.
           </p>
         </Reveal>
 

@@ -32,8 +32,10 @@
     <title>Jhon Rey Bañaga — QA Engineer & Software Tester</title>
     <meta
       name="description"
-      content="Jhon Rey Bañaga — Software Tester with 9+ years in manual, functional & database testing. Creator of TestOps Hub, a 21-module AI-native QA platform backed by 7,800+ automated tests, now approved for an in-house rollout with local AI."
+      content="Jhon Rey Bañaga — Software Tester with 9+ years of manual, functional, regression and database testing on enterprise web applications for the law-enforcement and forensic domain. Creator of TestOps Hub, a 21-module QA platform approved in November 2026 for an in-house rollout."
     />
+
+    <link rel="canonical" href="https://jrb-portfolio.netlify.app/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -42,7 +44,7 @@
     <meta property="og:title" content="Jhon Rey Bañaga — QA Engineer & Software Tester" />
     <meta
       property="og:description"
-      content="9+ years building reliability into complex enterprise systems — and the AI tooling that makes QA sharper."
+      content="9+ years testing enterprise web applications for the law-enforcement and forensic domain, with SQL validation on SQL Server and Oracle. Creator of TestOps Hub."
     />
     <meta property="og:image" content="https://jrb-portfolio.netlify.app/og.png" />
     <meta property="og:image:width" content="1200" />
@@ -53,19 +55,28 @@
     <meta name="twitter:title" content="Jhon Rey Bañaga — QA Engineer & Software Tester" />
     <meta
       name="twitter:description"
-      content="9+ years building reliability into complex enterprise systems — and the AI tooling that makes QA sharper."
+      content="9+ years testing enterprise web applications for the law-enforcement and forensic domain, with SQL validation on SQL Server and Oracle. Creator of TestOps Hub."
     />
     <meta name="twitter:image" content="https://jrb-portfolio.netlify.app/og.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- fonts load without blocking the first paint (display=swap shows text at once) -->
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      />
+    </noscript>
 
-    <!-- preload the hero portrait (LCP) -->
-    <link rel="preload" as="image" href="/portrait.webp" fetchpriority="high" />
+    <!-- preload the hero portrait (LCP), right-sized for the device -->
+    <link rel="preload" as="image" href="/portrait-640.webp" imagesrcset="/portrait-640.webp 640w, /portrait.webp 820w" imagesizes="(min-width: 1024px) 330px, 340px" fetchpriority="high" />
 
     <!-- Structured data — helps search engines and recruiter tools parse the profile -->
     <script type="application/ld+json">
@@ -76,13 +87,13 @@
         "jobTitle": "QA Engineer · Software Tester",
         "url": "https://jrb-portfolio.netlify.app/",
         "image": "https://jrb-portfolio.netlify.app/og.png",
-        "description": "Software Tester with 9+ years hardening enterprise web applications through manual, functional, regression and database testing. Creator of TestOps Hub, a 21-module AI-native QA platform backed by 7,800+ automated tests, 52 quality gates and 162 row-level security policies — approved in November 2026 for an in-house, on-prem rollout with local AI.",
+        "description": "Software Tester with 9+ years of manual, functional, regression and database testing on enterprise web applications for the law-enforcement and forensic domain. Creator of TestOps Hub, a 21-module QA platform approved in November 2026 for an in-house rollout.",
         "worksFor": { "@type": "Organization", "name": "Austin Alba Consulting, Inc." },
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "Tarlac State University" },
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Paniqui",
-          "addressRegion": "Central Luzon",
+          "addressRegion": "Tarlac",
           "addressCountry": "PH"
         },
         "knowsAbout": [
@@ -97,7 +108,7 @@
           "Oracle",
           "AI-Assisted Testing",
           "PostgreSQL Row-Level Security",
-          "Playwright",
+          "Defect Management",
           "Retrieval-Augmented Generation"
         ],
         "sameAs": ["https://www.linkedin.com/in/panvo/", "https://github.com/panvo"]

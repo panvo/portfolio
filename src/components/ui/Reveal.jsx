@@ -45,17 +45,23 @@ export function RevealGroup({ children, className = '', stagger = 0.08 }) {
  */
 export function MaskText({ children, delay = 0, duration = 0.9, className = '' }) {
   return (
-    <span className="block overflow-hidden pb-[0.22em] -mb-[0.22em]">
+    // The in-view check watches the clipping box, not the text: the text starts
+    // pushed below its mask, and when a heading wraps to two lines (phones) it is
+    // fully clipped, so an observer on the text itself never fired and the title
+    // stayed hidden.
+    <motion.span
+      className="block overflow-hidden pb-[0.22em] -mb-[0.22em]"
+      initial="hidden"
+      whileInView="show"
+      viewport={VIEW}
+    >
       <motion.span
         className={`block ${className}`}
-        initial={{ y: '118%' }}
-        whileInView={{ y: 0 }}
-        viewport={VIEW}
-        transition={{ duration, delay, ease: EASE }}
+        variants={{ hidden: { y: '118%' }, show: { y: 0, transition: { duration, delay, ease: EASE } } }}
       >
         {children}
       </motion.span>
-    </span>
+    </motion.span>
   )
 }
 

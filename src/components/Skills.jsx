@@ -19,7 +19,7 @@ export function Skills() {
         <SectionHeading
           kicker="Toolkit"
           title="Skills & expertise"
-          sub="From requirements to release — designing, running, and automating the tests that keep enterprise software honest."
+          sub="From requirements to release — analysing, designing and running tests for enterprise web applications."
         />
 
         {/* headline capabilities */}
@@ -57,7 +57,7 @@ export function Skills() {
                     </span>
                     <div className="pt-0.5">
                       <h3 className="font-display font-semibold text-lg tracking-tight leading-tight">{g.title}</h3>
-                      <span className="eyebrow !text-[10.5px] mt-1 block" style={{ color: 'var(--text-faint)' }}>{g.items.length} skills</span>
+                      <span className="eyebrow !text-[10.5px] mt-1 block" style={{ color: 'var(--text-faint)' }}>{g.note || `${g.items.length} skills`}</span>
                     </div>
                   </div>
 

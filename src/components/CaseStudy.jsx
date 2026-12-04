@@ -2,6 +2,7 @@ import { Fragment, useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Quote, ArrowRight, Check, FlaskConical, Library, Bot, Sparkles, Maximize2, X, Plus, Minus } from 'lucide-react'
 import { caseStudy } from '../content/profile'
+import { shotSize } from '../content/shotSizes'
 import { SectionHeading } from './ui/SectionHeading'
 import { Reveal } from './ui/Reveal'
 import { SpotlightCard } from './ui/SpotlightCard'
@@ -269,6 +270,8 @@ function BrowserShot({ file, label, onEnlarge }) {
         <img
           src={`/shots/${file}.webp`}
           alt={`${label} — TestOps Hub`}
+          width={shotSize(file)[0]}
+          height={shotSize(file)[1]}
           loading="lazy"
           onError={() => setOk(false)}
           onClick={() => onEnlarge?.(file, label)}

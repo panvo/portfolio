@@ -12,7 +12,7 @@ export function Flagship() {
         <SectionHeading
           kicker="Selected work"
           title="The flagship"
-          sub="TestOps Hub — the platform I'm building to fix enterprise QA end to end."
+          sub="TestOps Hub — a QA platform I designed and built for my team's testing work."
         />
 
         <div className="glow-border" style={{ boxShadow: 'var(--shadow)' }}>
@@ -22,7 +22,7 @@ export function Flagship() {
             <div className="p-8 sm:p-12 border-b lg:border-b-0 lg:border-r" style={{ borderColor: 'var(--border)' }}>
               <Reveal>
                 <div className="inline-flex items-center gap-2 chip mb-6">
-                  <Sparkles size={14} style={{ color: 'var(--accent)' }} /> AI-native platform
+                  <Sparkles size={14} style={{ color: 'var(--accent)' }} /> AI-assisted platform
                 </div>
               </Reveal>
               <Reveal delay={0.05}>
@@ -38,6 +38,14 @@ export function Flagship() {
                   {flagship.summary}
                 </p>
               </Reveal>
+              {flagship.builtWith && (
+                <Reveal delay={0.17}>
+                  <p className="mt-4 max-w-xl flex gap-2.5 text-[13.5px] leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                    <span className="mt-[0.45em] h-3 w-[3px] rounded-full shrink-0" style={{ background: 'var(--accent)' }} aria-hidden="true" />
+                    <span><span className="font-medium" style={{ color: 'var(--text)' }}>How it was built: </span>{flagship.builtWith}</span>
+                  </p>
+                </Reveal>
+              )}
               <Reveal delay={0.2}>
                 <div className="mt-7 flex flex-wrap gap-2">
                   {flagship.stack.map((s) => (
@@ -71,7 +79,7 @@ export function Flagship() {
                     </span>
                     {flagship.status}
                   </span>
-                  <a href="#rollout" className="font-mono text-[11.5px] underline underline-offset-4 decoration-dotted" style={{ color: 'var(--accent-text)' }}>
+                  <a href="#rollout" className="inline-flex items-center min-h-6 py-1 font-mono text-[11.5px] underline underline-offset-4 decoration-dotted" style={{ color: 'var(--accent-text)' }}>
                     What changed →
                   </a>
                 </div>

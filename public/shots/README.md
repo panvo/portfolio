@@ -27,7 +27,7 @@ next visit even though its URL doesn't change.
 |---|---|
 | Command Center | `home-overview`, `home-work-lifecycle` |
 | Recent Work | `recent-work` |
-| Cortex | `cortex-overview`, `cortex-ask`, `cortex-answer`, `cortex-insights`, `cortex-knowledge-base`, `cortex-evaluation` |
+| Cortex | `cortex-overview`, `cortex-ask`, `cortex-answer`, `cortex-insights`, `cortex-knowledge-base` |
 | Copilot Chat | `copilot-ask`, `copilot-answer`, `copilot-assistant-profile` |
 | Test Case AI | `test-case-generator`, `test-case-reviewer` |
 | Roadmap | `roadmap` |

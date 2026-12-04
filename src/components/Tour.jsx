@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Maximize2, X, ShieldCheck, Plus, Minus, ChevronLeft, ChevronRight, Check, Camera } from 'lucide-react'
 import { tour, tourModules } from '../content/profile'
+import { shotSize } from '../content/shotSizes'
 import { SectionHeading } from './ui/SectionHeading'
 import { moduleIcon, groupModules } from './moduleIcons'
 
@@ -251,6 +252,8 @@ function ShotImage({ mod, shot, src, eager, onOpen, missing, onMissing }) {
           <img
             src={src}
             alt={`${mod.name} — ${shot.label}`}
+            width={shotSize(shot.file)[0]}
+            height={shotSize(shot.file)[1]}
             loading={eager ? 'eager' : 'lazy'}
             decoding="async"
             ref={(el) => { if (el?.complete && el.naturalWidth) setLoaded(true) }}

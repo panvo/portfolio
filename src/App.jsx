@@ -16,6 +16,7 @@ import { Rollout } from './components/Rollout'
 import { Tour } from './components/Tour'
 import { Experience } from './components/Experience'
 import { Certifications } from './components/Certifications'
+import { Samples } from './components/Samples'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 
@@ -24,12 +25,11 @@ export default function App() {
   useSmoothScroll()
   return (
     <div className="relative min-h-screen">
-      <a href="#top" className="skip-link">Skip to content</a>
+      <a href="#main" className="skip-link">Skip to content</a>
       <Background />
       <CursorGlow />
-      <SideNav />
       <Nav theme={theme} toggle={toggle} />
-      <main id="main">
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Marquee />
         <About />
@@ -40,11 +40,14 @@ export default function App() {
         <BuildLog />
         <Tour />
         <Experience />
+        <Samples />
         <Certifications />
         <Skills />
         <Contact />
       </main>
       <Footer />
+      {/* after the content in the DOM, so keyboard users reach the page before the rail */}
+      <SideNav />
     </div>
   )
 }

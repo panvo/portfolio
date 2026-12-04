@@ -30,17 +30,15 @@ export function Rollout() {
               <span className="eyebrow">{rollout.kicker}</span>
             </div>
           </Reveal>
-          <h2 className="font-display text-[2.4rem] sm:text-5xl md:text-6xl font-semibold tracking-[-0.03em] leading-[1.02]">
+          {/* the heading is what the in-view check watches; each word starts clipped below its mask */}
+          <motion.h2 initial="hidden" whileInView="show" viewport={VIEW} className="font-display text-[2.4rem] sm:text-5xl md:text-6xl font-semibold tracking-[-0.03em] leading-[1.02]">
             {rollout.title.map((w, i) => (
               <Fragment key={w}>
               <span className="inline-block overflow-hidden align-bottom pb-[0.06em]">
                 <motion.span
                   className="inline-block"
                   style={i === 1 ? { color: 'var(--accent-text)' } : i === 2 ? { color: 'var(--text-muted)' } : undefined}
-                  initial={{ y: '105%' }}
-                  whileInView={{ y: 0 }}
-                  viewport={VIEW}
-                  transition={{ duration: 0.85, delay: 0.08 + i * 0.14, ease: EASE }}
+                  variants={{ hidden: { y: '105%' }, show: { y: 0, transition: { duration: 0.85, delay: 0.08 + i * 0.14, ease: EASE } } }}
                 >
                   {w}
                 </motion.span>
@@ -49,7 +47,7 @@ export function Rollout() {
               {i < rollout.title.length - 1 && ' '}
               </Fragment>
             ))}
-          </h2>
+          </motion.h2>
           <Reveal delay={0.3}>
             <p className="mt-5 max-w-2xl text-[15px] sm:text-base leading-relaxed" style={{ color: 'var(--text-muted)' }}>
               {rollout.sub}
@@ -147,7 +145,7 @@ export function Rollout() {
         <div className="mt-14">
           <Reveal>
             <div className="flex items-end justify-between flex-wrap gap-3 mb-5">
-              <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-tight">Built so the install is a setting, not a rewrite</h3>
+              <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-tight">Groundwork already in place for the install</h3>
               <span className="font-mono text-[11px]" style={{ color: 'var(--text-faint)' }}>{rollout.ready.length} pieces · Nov 6 → Dec 3</span>
             </div>
           </Reveal>

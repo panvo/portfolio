@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Home, User, Wrench, FolderKanban, BookOpen, GitCommitHorizontal, MonitorPlay, Briefcase, BadgeCheck, Mail, Rocket } from 'lucide-react'
+import { Home, User, Wrench, FolderKanban, BookOpen, GitCommitHorizontal, MonitorPlay, Briefcase, BadgeCheck, Mail, Rocket, ClipboardCheck } from 'lucide-react'
 
 const items = [
   { href: '#top', label: 'Home', Icon: Home },
@@ -11,6 +11,7 @@ const items = [
   { href: '#build-log', label: 'Build log', Icon: GitCommitHorizontal },
   { href: '#tour', label: 'Tour', Icon: MonitorPlay },
   { href: '#experience', label: 'Experience', Icon: Briefcase },
+  { href: '#samples', label: 'Sample work', Icon: ClipboardCheck },
   { href: '#certifications', label: 'Certifications', Icon: BadgeCheck },
   { href: '#skills', label: 'Skills', Icon: Wrench },
   { href: '#contact', label: 'Contact', Icon: Mail },

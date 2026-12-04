@@ -15,29 +15,19 @@ export function Background() {
       <div className="fixed inset-0 -z-10 overflow-hidden" style={{ background: 'var(--bg)' }}>
         {/* top-right glow — scroll parallax (outer) + idle drift (inner) */}
         <motion.div className="absolute" style={{ top: '-16%', right: '-8%', width: '48vw', height: '48vw', y: y1 }}>
-          <motion.div
-            className="w-full h-full"
-            style={{
-              background: 'radial-gradient(circle, color-mix(in srgb, var(--accent) 36%, transparent), transparent 66%)',
-              filter: 'blur(20px)',
-              willChange: 'transform',
-            }}
-            animate={{ x: ['0%', '5%', '0%'], y: ['0%', '4%', '0%'] }}
-            transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
+          {/* idle drift runs as a CSS animation on the compositor — no per-frame JS;
+              the radial gradient is already soft, so no blur filter is needed */}
+          <div
+            className="w-full h-full glow-drift-a"
+            style={{ background: 'radial-gradient(circle, color-mix(in srgb, var(--accent) 36%, transparent), transparent 66%)' }}
           />
         </motion.div>
 
         {/* bottom-left glow */}
         <motion.div className="absolute" style={{ bottom: '-18%', left: '-10%', width: '42vw', height: '42vw', y: y2 }}>
-          <motion.div
-            className="w-full h-full"
-            style={{
-              background: 'radial-gradient(circle, color-mix(in srgb, var(--accent-2) 30%, transparent), transparent 66%)',
-              filter: 'blur(20px)',
-              willChange: 'transform',
-            }}
-            animate={{ x: ['0%', '6%', '0%'], y: ['0%', '-4%', '0%'] }}
-            transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
+          <div
+            className="w-full h-full glow-drift-b"
+            style={{ background: 'radial-gradient(circle, color-mix(in srgb, var(--accent-2) 30%, transparent), transparent 66%)' }}
           />
         </motion.div>
 

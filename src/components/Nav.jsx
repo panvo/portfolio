@@ -14,7 +14,7 @@ const links = [
 const SECTION_TO_LINK = {
   top: '#top', about: '#top',
   work: '#work', rollout: '#work', 'case-study': '#work', 'build-log': '#work', tour: '#work',
-  experience: '#experience', certifications: '#experience',
+  experience: '#experience', samples: '#experience', certifications: '#experience',
   skills: '#skills',
   contact: '#contact',
 }
@@ -62,6 +62,7 @@ export function Nav({ theme, toggle }) {
         initial={{ y: -60, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.7, ease: EASE }}
+        aria-label="Primary"
         className="fixed left-1/2 -translate-x-1/2 z-50"
         style={{ top: 'calc(env(safe-area-inset-top, 0px) + 1.25rem)' }}
       >

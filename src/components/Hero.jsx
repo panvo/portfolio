@@ -39,9 +39,9 @@ export function Hero() {
           <div className="flex flex-col justify-center">
             <motion.div variants={rise} className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-5">
               <a href="#rollout" className="news-pill group">
-                <span className="news-pill__tag">Approved</span>
-                <span className="sm:hidden">Going in-house</span>
-                <span className="hidden sm:inline">TestOps Hub is going in-house</span>
+                <span className="news-pill__tag">Nov 2026</span>
+                <span className="sm:hidden">Approved for in-house rollout</span>
+                <span className="hidden sm:inline">TestOps Hub approved for in-house rollout</span>
                 <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style={{ color: 'var(--accent)' }} />
               </a>
               {profile.available && (
@@ -145,11 +145,13 @@ function ProfileCard() {
       <div className="portrait-frame relative rounded-[18px] overflow-hidden aspect-[4/5]">
         {imgOk ? (
           <img
-            src="/portrait.webp"
+            src="/portrait-640.webp"
+            srcSet="/portrait-640.webp 640w, /portrait.webp 820w"
+            sizes="(min-width: 1024px) 330px, 340px"
             alt={`${profile.name} — ${profile.role}`}
             className="portrait-img"
-            width="820"
-            height="1172"
+            width="640"
+            height="915"
             fetchpriority="high"
             decoding="async"
             onError={() => setImgOk(false)}
@@ -168,18 +170,16 @@ function ProfileCard() {
         <svg className="absolute inset-x-0 top-0 mx-auto pointer-events-none" width="140" height="46" viewBox="0 0 140 46" fill="none">
           <path d="M70 6 C 70 30, 30 30, 14 42" stroke="var(--accent)" strokeWidth="2.5" strokeDasharray="4 7" strokeLinecap="round" opacity="0.85" />
         </svg>
-        <motion.div
-          className="relative grid place-items-center h-9 w-9 rounded-full shadow-lg"
+        <div
+          className="relative grid place-items-center h-9 w-9 rounded-full shadow-lg flame-bob"
           style={{ background: 'var(--accent)', color: '#fff' }}
-          animate={{ y: [0, -3, 0] }}
-          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
         >
           <Flame size={16} />
-        </motion.div>
+        </div>
       </div>
 
       <p className="mt-1.5 mx-auto max-w-[15rem] text-[14px] leading-relaxed" style={{ color: 'var(--paper-muted)' }}>
-        A QA engineer hardening enterprise software — and the AI tools that keep it reliable.
+        Enterprise QA for law-enforcement and forensic software, and builder of TestOps Hub.
       </p>
 
       <div className="mt-2.5 flex items-center justify-center gap-1.5 text-[13.5px]" style={{ color: 'var(--paper-muted)' }}>
