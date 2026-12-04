@@ -49,21 +49,21 @@ export const profile = {
 export const hub = {
   modules: 21,
   gates: 52, // contract checks in `npm run check:contracts`
-  // policies standing after replaying all 78 migrations (creates − drops,
+  // policies standing after replaying all 79 migrations (creates − drops,
   // including the five created in a loop by 0022). The same count gives 97
   // policies on 74 tables for the 22 Oct snapshot — the figure published then.
   rls: 162,
   rlsTables: 90, // tables those policies guard
-  tests: 7800, // 7,309 unit + 590 end-to-end = 7,899
-  unit: 7300, // `vitest list`: 7,309 cases across 515 files
-  e2e: 590, // `playwright test --list`, main suite: 590 cases in 159 files
+  tests: 7800, // 7,337 unit + ~606 end-to-end ≈ 7,940 (4 Dec 2026)
+  unit: 7300, // `vitest list`: 7,337 cases across 516 files
+  e2e: 600, // `playwright test --list`, main suite: ~606 committed cases
   a11ySpecs: 28, // end-to-end specs that run an axe accessibility scan
-  liveTests: 43, // e2e-live: real AI, real database, two devices — 21 files
-  probes: 22, // scripts/probe-*: live checks of isolation and access rules
-  migrations: 78, // Supabase migrations, all applied to the live database
-  revisions: 1190, // commits since the first version (1,196 at last count)
-  days: 182, // 5 Jun 2026 → 3 Dec 2026
-  sinceDemo: 107, // revisions since the 19 Nov 2026 demo
+  liveTests: 46, // e2e-live: real AI, real database, two devices — 23 files
+  probes: 25, // scripts/probe-*: live checks of isolation and access rules
+  migrations: 79, // Supabase migrations, all applied to the live database
+  revisions: 1190, // commits since the first version (1,207 at last count, 4 Dec 2026)
+  days: 183, // 5 Jun 2026 → 4 Dec 2026
+  sinceDemo: 118, // revisions since the 19 Nov 2026 demo (after r1089)
   firstVersion: 'Jun 2026',
 }
 
@@ -162,7 +162,7 @@ export const flagship = {
   summary:
     'One platform for test analysis, test design, documentation, knowledge management and AI-assisted testing — built to fix four recurring problems in our QA work: scattered documents, repetitive manual work, incomplete coverage and missing traceability.',
   metrics: [
-    { value: hub.tests, suffix: '+', compact: true, label: 'Automated tests', note: `${hub.unit.toLocaleString('en-US')}+ unit · ${hub.e2e} end-to-end` },
+    { value: hub.tests, suffix: '+', compact: true, label: 'Automated tests', note: `${hub.unit.toLocaleString('en-US')}+ unit · ${hub.e2e}+ end-to-end` },
     { value: hub.gates, suffix: '', label: 'Quality gates', note: 'automated checks that block a risky merge' },
     { value: hub.rls, suffix: '', label: 'RLS policies', note: `per-user isolation across ${hub.rlsTables} tables` },
     { value: 100, suffix: '%', label: 'Cortex retrieval', note: 'right passage on 38 of 38 audit searches' },
@@ -197,7 +197,7 @@ export const buildLog = {
   // Revisions per day (2026, MM-DD → count) from the build history. Days not
   // listed had no revisions. The calendar runs firstDay → lastDay.
   firstDay: '2026-06-05',
-  lastDay: '2026-12-03',
+  lastDay: '2026-12-04',
   daily: {
     '06-05': 7, '06-06': 2, '06-08': 4, '06-13': 2, '06-14': 2, '06-15': 1, '06-22': 1,
     '07-01': 1, '07-04': 1, '07-05': 1, '07-10': 3, '07-12': 2, '07-13': 1, '07-14': 3,
@@ -212,18 +212,18 @@ export const buildLog = {
     '10-14': 20, '10-15': 22, '10-21': 7, '10-22': 10, '11-06': 5, '11-07': 9, '11-08': 14,
     '11-09': 23, '11-10': 8, '11-11': 20, '11-12': 20, '11-13': 36, '11-14': 20, '11-18': 19,
     '11-19': 8, '11-20': 6, '11-21': 7, '11-24': 2, '11-25': 16, '11-26': 18, '11-27': 22,
-    '12-02': 13, '12-03': 18,
+    '12-02': 13, '12-03': 22, '12-04': 7,
   },
   longestStreak: 13,
   // revisions that touched each area (one revision can touch several), from
-  // `git log --name-only` at r1196. Generated files (source manifest, code
+  // `git log --name-only` at r1207. Generated files (source manifest, code
   // index) are ignored. Areas by path: tests = __tests__/, *.test.*, *.spec.*,
   // e2e*/ · docs = docs/, *.md · build = scripts/, package.json, configs ·
   // Test Studio / Cortex / Copilot = src/ paths naming them · shell =
   // src/shell, design, styles, motion · database = supabase/
   areas: [
-    ['Automated tests', 644], ['Documentation', 555], ['Build & tooling', 388], ['Test Studio', 358],
-    ['Cortex', 321], ['Copilot', 186], ['App shell & design system', 147], ['Database & security', 69],
+    ['Automated tests', 650], ['Documentation', 559], ['Build & tooling', 395], ['Test Studio', 361],
+    ['Cortex', 322], ['Copilot', 188], ['App shell & design system', 147], ['Database & security', 70],
   ],
   milestones: [
     { date: 'Jun 5', rev: 1, title: 'The first version', detail: 'Four QA tools — Decision Table, EP/BVA, a script builder and a character counter.' },
@@ -264,8 +264,8 @@ export const testing = {
   layers: [
     { value: hub.probes, label: 'Live probes', tool: 'Node scripts', note: 'Try to cross access and isolation rules on the live database' },
     { value: hub.liveTests, label: 'Live end-to-end', tool: 'Playwright', note: 'Real AI, the real database, two people on two devices' },
-    { value: hub.e2e, label: 'End-to-end', tool: 'Playwright', note: `Every user journey — ${hub.a11ySpecs} specs also run an axe accessibility scan` },
-    { value: hub.unit, suffix: '+', label: 'Unit', tool: 'Vitest', note: 'Rules, costing, retrieval and storage, in 515 files' },
+    { value: hub.e2e, suffix: '+', label: 'End-to-end', tool: 'Playwright', note: `Every user journey — ${hub.a11ySpecs} specs also run an axe accessibility scan` },
+    { value: hub.unit, suffix: '+', label: 'Unit', tool: 'Vitest', note: 'Rules, costing, retrieval and storage, in 516 files' },
   ],
   gate: `${hub.gates} quality gates — rule checks, coverage floors, lint and a production build — block every merge.`,
 }
@@ -322,7 +322,7 @@ export const caseStudy = {
       ],
       stats: [
         { k: 'Solo', v: 'One builder, start to finish' },
-        { k: '182 days', v: 'Jun → Dec 2026 — and still shipping' },
+        { k: '183 days', v: 'Jun → Dec 2026 — and still shipping' },
         { k: '6–8 hrs/day', v: 'Around work · more on weekends' },
         { k: '1,190+ revisions', v: 'Small, verified steps' },
       ],
@@ -387,7 +387,7 @@ export const caseStudy = {
       items: [
         { t: 'Tuning Cortex retrieval', d: 'I treated it like any critical feature — audit, find where it returned the wrong passage, fix, and re-check. Before the demo I audited it on the demo files with a 98-question bank: Find returned the right passage for 38 of 38 searches, and 57 of 60 questions reached the AI with everything a correct answer needs on the first read — the other three after live research, all answered correctly.' },
         { t: '52 automated quality gates', d: 'Every change runs a verify pipeline: 52 automated checks — AI, storage, auth, security, migration-safety, design-system, docs-sync and more — plus lint, 7,800+ unit and end-to-end tests with coverage floors, and a production build. A failing gate blocks the merge. I test the platform the way I test enterprise software.' },
-        { t: '162 row-level security policies', d: 'Isolation is enforced inside PostgreSQL across 90 tables — each user sees only what they own or what was shared with them — so a missed check in the UI can never leak another user’s data. Every migration is applied to the live database, 22 live probes try to cross those boundaries, and two-factor sign-in guards the front door.' },
+        { t: '162 row-level security policies', d: 'Isolation is enforced inside PostgreSQL across 90 tables — each user sees only what they own or what was shared with them — so a missed check in the UI can never leak another user’s data. Every migration is applied to the live database, 25 live probes try to cross those boundaries, and two-factor sign-in guards the front door.' },
         { t: 'Keeping client data in the building', d: 'Before any data reached an AI model, I built a privacy gate that masks every request on the device. Then a provider layer, a measured local model, and a guard that refuses to cut a document off silently — the groundwork that made an on-prem install with local AI a realistic ask.' },
         { t: 'Trustworthy AI costing', d: 'Every tool computed AI cost differently, so the numbers were inaccurate. I built one costing engine that auto-fetches the correct per-model rate and its peso equivalent, shows the cost before each call for every model, and the Trace Log records every call. Spend is exact, not estimated.' },
       ],
