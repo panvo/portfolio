@@ -58,12 +58,12 @@ export const hub = {
   unit: 7300, // `vitest list`: 7,337 cases across 516 files
   e2e: 600, // `playwright test --list`, main suite: ~606 committed cases
   a11ySpecs: 28, // end-to-end specs that run an axe accessibility scan
-  liveTests: 46, // e2e-live: real AI, real database, two devices — 23 files
+  liveTests: 47, // e2e-live: real AI, real database, two devices — 24 files
   probes: 25, // scripts/probe-*: live checks of isolation and access rules
   migrations: 79, // Supabase migrations, all applied to the live database
-  revisions: 1190, // commits since the first version (1,207 at last count, 4 Dec 2026)
+  revisions: 1190, // commits since the first version (1,208 at last count, 4 Dec 2026)
   days: 183, // 5 Jun 2026 → 4 Dec 2026
-  sinceDemo: 118, // revisions since the 19 Nov 2026 demo (after r1089)
+  sinceDemo: 119, // revisions since the 19 Nov 2026 demo (after r1089)
   firstVersion: 'Jun 2026',
 }
 
@@ -212,17 +212,17 @@ export const buildLog = {
     '10-14': 20, '10-15': 22, '10-21': 7, '10-22': 10, '11-06': 5, '11-07': 9, '11-08': 14,
     '11-09': 23, '11-10': 8, '11-11': 20, '11-12': 20, '11-13': 36, '11-14': 20, '11-18': 19,
     '11-19': 8, '11-20': 6, '11-21': 7, '11-24': 2, '11-25': 16, '11-26': 18, '11-27': 22,
-    '12-02': 13, '12-03': 22, '12-04': 7,
+    '12-02': 13, '12-03': 22, '12-04': 8,
   },
   longestStreak: 13,
   // revisions that touched each area (one revision can touch several), from
-  // `git log --name-only` at r1207. Generated files (source manifest, code
+  // `git log --name-only` at r1208. Generated files (source manifest, code
   // index) are ignored. Areas by path: tests = __tests__/, *.test.*, *.spec.*,
   // e2e*/ · docs = docs/, *.md · build = scripts/, package.json, configs ·
   // Test Studio / Cortex / Copilot = src/ paths naming them · shell =
   // src/shell, design, styles, motion · database = supabase/
   areas: [
-    ['Automated tests', 650], ['Documentation', 559], ['Build & tooling', 395], ['Test Studio', 361],
+    ['Automated tests', 651], ['Documentation', 559], ['Build & tooling', 395], ['Test Studio', 361],
     ['Cortex', 322], ['Copilot', 188], ['App shell & design system', 147], ['Database & security', 70],
   ],
   milestones: [
@@ -253,6 +253,7 @@ export const buildLog = {
     { date: 'Nov 25', rev: 1120, title: 'Team sync & Cortex Coverage', detail: 'Test Studio projects shared across devices without lost edits, and every requirement a spec states matched to its tests.' },
     { date: 'Nov 27', rev: 1144, title: 'One design language', detail: 'A design pass across the app — one type and colour system, every screen accessible in three themes.' },
     { date: 'Dec 3', rev: 1194, title: 'Production pass, module by module', detail: 'Audits to 10/10, one module at a time — Toolbox, Delivery, Exchange, Trace Log, Settings and the design tools so far.' },
+    { date: 'Dec 4', rev: 1204, title: 'A gap audit across the whole app', detail: 'Every non-admin role tried against every live table (349 of 349 checks held), every sign-in path tested, offline saves checked, and a 1,000-requirement search cut from 6.9 s to 0.5 s.' },
   ],
 }
 

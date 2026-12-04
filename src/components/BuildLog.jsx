@@ -48,7 +48,8 @@ export function BuildLog() {
    where it is now — and folds the middle into one control that names what it
    holds. Same behaviour on every screen size; expanding animates the middle in
    place, and "Show fewer" folds it back without moving the reader. */
-const EDGE = 4 // milestones kept at each end while collapsed (even, so two-column rows stay paired)
+const HEAD = 4 // milestones kept at the start while collapsed (even, so two-column rows stay paired)
+const TAIL = 6 // and at the end — enough to keep the demo and approval in view
 
 function Milestones() {
   const list = buildLog.milestones
@@ -56,10 +57,10 @@ function Milestones() {
   const tailRef = useRef(null)
   const foldRef = useRef(null)
   const anchor = useRef(null)
-  const collapsible = list.length > EDGE * 2 + 1
-  const head = collapsible ? list.slice(0, EDGE) : list
-  const middle = collapsible ? list.slice(EDGE, list.length - EDGE) : []
-  const tail = collapsible ? list.slice(list.length - EDGE) : []
+  const collapsible = list.length > HEAD + TAIL + 1
+  const head = collapsible ? list.slice(0, HEAD) : list
+  const middle = collapsible ? list.slice(HEAD, list.length - TAIL) : []
+  const tail = collapsible ? list.slice(list.length - TAIL) : []
   const latest = list[list.length - 1]
 
   // Folding removes content above the reader. Note where the latest milestones sit
