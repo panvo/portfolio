@@ -16,6 +16,12 @@ const rise = {
   hidden: { opacity: 0, y: 26 },
   show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
 }
+// the profile card holds the portrait — the page's largest paint — so it slides
+// in without starting transparent; the photo shows as soon as the page mounts
+const riseCard = {
+  hidden: { y: 26 },
+  show: { y: 0, transition: { duration: 0.8, ease } },
+}
 
 export function Hero() {
   const { scrollY } = useScroll()
@@ -31,7 +37,7 @@ export function Hero() {
           className="grid lg:grid-cols-[330px_1fr] gap-8 lg:gap-14 items-center"
         >
           {/* ── LEFT: profile card ───────────────────────────── */}
-          <motion.div variants={rise}>
+          <motion.div variants={riseCard}>
             <ProfileCard />
           </motion.div>
 
